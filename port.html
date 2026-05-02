@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio d'Expert en Cybersécurité | Le Professionnel</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"Fira Code"', 'monospace'],
+                        cairo: ['"Cairo"', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#050505',
+                            panel: 'rgba(17, 17, 17, 0.85)',
+                            neon: '#00ff41',
+                            neonHover: '#00cc33',
+                            glitch: '#ff003c',
+                            text: '#e0e0e0',
+                            dim: '#888888',
+                            dark: '#0a0a0a'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-thin': '0 0 5px rgba(0, 255, 65, 0.4)',
+                        'neon-thick': '0 0 15px rgba(0, 255, 65, 0.6)',
+                        'glitch': '0 0 10px rgba(255, 0, 60, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: 'Fira Code', 'Cairo', monospace; 
+            background-color: #050505; 
+            color: #e0e0e0; 
+            overflow-x: hidden; 
+            /* Cyber Grid Background */
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            cursor: crosshair; 
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #00ff41; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff003c; } 
+        
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; pointer-events: none;}
+
+        /* Global Scanner Line */
+        .global-scanner {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 255, 65, 0.6);
+            box-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41;
+            opacity: 0.3;
+            animation: globalScan 6s linear infinite;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        @keyframes globalScan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        .profile-frame {
+            position: relative; border: 3px solid #00ff41;
+            box-shadow: inset 0 0 30px rgba(0, 255, 65, 0.2), 0 0 25px rgba(0, 255, 65, 0.5);
+            transition: all 0.4s ease-in-out; overflow: hidden;
+            background: #030303; 
+        }
+        .profile-frame::before {
+            content: ""; position: absolute; top: -100%; left: 0; width: 100%; height: 3px;
+            background: rgba(0, 255, 65, 0.9); box-shadow: 0 0 15px #00ff41;
+            animation: scanline 2.5s linear infinite; z-index: 10;
+        }
+        @keyframes scanline { 0% { top: -100%; } 100% { top: 100%; } }
+
+        .profile-frame:hover {
+            animation: glitch-anim 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+            border-color: #ff003c; box-shadow: inset 0 0 30px rgba(255, 0, 60, 0.2), 0 0 40px rgba(255, 0, 60, 0.6);
+        }
+        .profile-frame:hover img {
+            filter: contrast(1.2) brightness(1.1) grayscale(20%);
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Text Glitch Effect for Headers */
+        .glitch-text { position: relative; display: inline-block; }
+        .glitch-text:hover::before, .glitch-text:hover::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8;
+        }
+        .glitch-text:hover::before { left: 2px; text-shadow: -2px 0 #ff003c; animation: noise 2s infinite linear alternate-reverse; }
+        .glitch-text:hover::after { left: -2px; text-shadow: -2px 0 #00ff41; animation: noise2 3s infinite linear alternate-reverse; }
+        @keyframes noise { 0%, 100% { clip-path: inset(10% 0 80% 0); } 20% { clip-path: inset(80% 0 10% 0); } 40% { clip-path: inset(30% 0 50% 0); } 60% { clip-path: inset(50% 0 30% 0); } 80% { clip-path: inset(5% 0 90% 0); } }
+        @keyframes noise2 { 0%, 100% { clip-path: inset(20% 0 60% 0); } 20% { clip-path: inset(60% 0 20% 0); } 40% { clip-path: inset(10% 0 80% 0); } 60% { clip-path: inset(80% 0 10% 0); } 80% { clip-path: inset(40% 0 50% 0); } }
+
+        .neon-btn {
+            border: 1px solid #00ff41; box-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+            transition: all 0.3s ease-in-out; position: relative; overflow: hidden; z-index: 1;
+            background: transparent; color: #00ff41;
+        }
+        .neon-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: #00ff41; transition: all 0.4s; z-index: -1;
+        }
+        .neon-btn:hover::before { left: 0; }
+        .neon-btn:hover { color: #050505; box-shadow: 0 0 20px rgba(0, 255, 65, 0.8); }
+
+        .terminal-window {
+            background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(5px); border: 1px solid #333; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(0,255,65,0.1);
+        }
+        .terminal-header {
+            background: #1a1a1a; padding: 8px; display: flex; align-items: center; border-bottom: 1px solid #333;
+        }
+        .terminal-btn { width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+        .glass-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyber-neon selection:text-black">
+
+    <div class="global-scanner"></div>
+    <div id="particles-js"></div> 
+    
+    <div class="fixed right-4 bottom-4 z-50 flex flex-col space-y-2 pointer-events-none hidden md:flex" dir="ltr">
+        <div class="text-[10px] font-mono text-cyber-neon bg-black/60 px-2 py-1 border border-cyber-neon/30 backdrop-blur rounded flex items-center shadow-neon-thin">
+            <span class="mr-2">CPU_LD:</span> <span class="animate-pulse">██████░░</span> 72%
+        </div>
+        <div class="text-[10px] font-mono text-cyber-text bg-black/60 px-2 py-1 border border-cyber-dim/30 backdrop-blur rounded flex items-center">
+            <span class="mr-2">MEM_AL:</span> 0x8F4A2C
+        </div>
+        <div class="text-[10px] font-mono text-cyber-glitch bg-black/60 px-2 py-1 border border-cyber-glitch/30 backdrop-blur rounded flex items-center shadow-glitch">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyber-glitch animate-ping mr-2"></span> DEFCON_3
+        </div>
+    </div>
+
+    <nav class="fixed w-full bg-cyber-bg/90 backdrop-blur-md border-b border-cyber-neon/20 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-cyber-neon font-bold text-xl font-mono tracking-tighter shadow-neon-thin px-3 py-1 border border-cyber-neon/40 rounded hover:bg-cyber-neon hover:text-black hover:shadow-neon-thick transition">
+                root@<span class="text-white hover:text-black transition">système</span>:~#
+            </a>
+            <div class="hidden md:flex space-x-6 space-x-reverse text-sm text-cyber-dim font-mono" dir="ltr">
+                <a href="#about" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block">./qui_suis_je</a>
+                <a href="#skills" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block">./compétences</a>
+                <a href="#experience" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block">./journaux</a>
+                <a href="#certs" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block">./certifs</a>
+                <a href="#projects" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block">./projets</a>
+                <a href="#contact" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block">./contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about" class="min-h-screen flex items-center justify-center pt-24 px-6 relative">
+        <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <div class="flex flex-col space-y-6" data-aos="fade-right" data-aos-duration="1000" dir="ltr">
+                <div class="inline-block border border-cyber-neon/30 px-4 py-1 rounded bg-cyber-dark text-cyber-neon font-mono text-sm w-fit mb-2 shadow-neon-thin">
+                    <span class="animate-pulse">●</span> CONNEXION_SÉCURISÉE_ÉTABLIE
+                </div>
+                
+                <h1 class="glitch-text text-5xl md:text-7xl font-extrabold font-cairo text-white leading-tight cursor-default" data-text="MOHAMED AIT BELLA">
+                    MOHAMED <span class="text-cyber-neon underline decoration-cyber-glitch decoration-4 underline-offset-8">AIT BELLA</span>
+                </h1>
+                
+                <h2 class="text-2xl md:text-3xl text-cyber-dim font-mono min-h-[1.5em]" dir="ltr">
+                    > <span id="typed-text"></span>
+                </h2>
+
+                <p class="text-cyber-text/80 leading-relaxed font-cairo text-lg max-w-2xl border-l-2 border-cyber-neon/50 pl-4 py-2 bg-gradient-to-r from-cyber-neon/5 to-transparent">
+                    Je suis spécialisé en cybersécurité et en piratage éthique. Je travaille sur la simulation d'attaques APT (Advanced Adversary Perimeter), la découverte de vulnérabilités zero-day et la sécurisation des infrastructures critiques. Ma passion est de décomposer les systèmes complexes et de les reconstruire pour les rendre plus résilients.
+                </p>
+
+                <div class="flex space-x-4 pt-6" dir="ltr">
+                    <a href="#contact" class="neon-btn font-mono text-sm px-8 py-3 font-bold rounded flex items-center">
+                        [ INITIALISER_CONTACT ]
+                    </a>
+                    <a href="#" class="border border-cyber-dim text-cyber-dim hover:text-white hover:border-white hover:bg-white/5 font-mono text-sm px-8 py-3 rounded transition flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        OBTENIR_CV.pdf
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center p-4 relative" data-aos="fade-left" data-aos-duration="1000">
+                <div class="terminal-window w-full max-w-md font-mono text-xs md:text-sm text-cyber-neon hover:shadow-neon-thick transition-shadow duration-500" dir="ltr">
+                    <div class="terminal-header">
+                        <div class="terminal-btn bg-[#ff5f56] hover:scale-125 transition"></div>
+                        <div class="terminal-btn bg-[#ffbd2e] hover:scale-125 transition"></div>
+                        <div class="terminal-btn bg-[#27c93f] hover:scale-125 transition"></div>
+                        <span class="ml-4 text-cyber-dim text-xs">root@kali:~</span>
+                    </div>
+                    <div class="p-4 h-64 overflow-hidden relative">
+                        <div id="terminal-content" class="space-y-1">
+                            <p class="text-cyber-dim">Bienvenue sur Parrot Security OS 5.3</p>
+                            <p>user@sec-ops:~$ nmap -sS -A infrastructure_cible</p>
+                            <p class="text-cyber-dim">Lancement de Nmap 7.93 à 2026-05-02 10:45 UTC</p>
+                            <p>Rapport d'analyse Nmap pour 192.168.1.100</p>
+                            <p class="text-white">22/tcp ouvert  ssh     OpenSSH 8.2p1</p>
+                            <p class="text-white">80/tcp ouvert  http    Apache httpd</p>
+                            <p class="text-cyber-glitch animate-pulse">4444/tcp ouvert  ms-wbt  Coque Metasploit</p>
+                            <p class="mt-4 text-white">>> Exécution de la charge utile réussie.</p>
+                            <p class="mt-2">root@système-cible:~$ <span class="animate-pulse">_</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Profile Image Frame -->
+                <div class="profile-frame w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full absolute -bottom-16 -right-8 md:-right-16 border-4 border-cyber-bg z-20 flex items-center justify-center bg-cyber-dark group cursor-pointer">
+                    <img src="profile link.png" alt="Mohamed Ait Bella" class="w-full h-full object-cover rounded-full z-0 relative group-hover:scale-110 group-hover:contrast-125 transition-all duration-500">
+                    <div class="absolute inset-0 bg-cyber-neon/20 pointer-events-none mix-blend-overlay rounded-full group-hover:bg-transparent transition-all duration-500"></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-12 bg-cyber-panel/80 border-y border-cyber-neon/20 relative z-10 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center" dir="ltr">
+            <div data-aos="zoom-in" data-aos-delay="0">
+                <div class="text-4xl md:text-5xl font-mono text-cyber-neon font-bold mb-2">15+</div>
+                <div class="text-cyber-dim font-cairo text-sm">Vulnérabilités découvertes (CVEs)</div>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="100">
+                <div class="text-4xl md:text-5xl font-mono text-blue-500 font-bold mb-2">50+</div>
+                <div class="text-cyber-dim font-cairo text-sm">Rapports d'intrusion réalisés</div>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="200">
+                <div class="text-4xl md:text-5xl font-mono text-cyber-glitch font-bold mb-2">24/7</div>
+                <div class="text-cyber-dim font-cairo text-sm">Mise sous surveillance & Réponse</div>
+            </div>
+            <div data-aos="zoom-in" data-aos-delay="300">
+                <div class="text-4xl md:text-5xl font-mono text-white font-bold mb-2">10K</div>
+                <div class="text-cyber-dim font-cairo text-sm">Lignes de code de sécurité</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto" dir="ltr">
+            <h2 class="text-4xl font-bold font-cairo mb-12 text-white flex items-center" data-aos="fade-up">
+                <span class="text-cyber-neon font-mono text-3xl mr-2">{"</span> Arsenal Technique <span class="text-cyber-neon font-mono text-3xl ml-2">"}</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 font-mono">
+                <div class="glass-card bg-cyber-dark border border-cyber-glitch/50 p-6 rounded-lg shadow-glitch group hover:border-cyber-glitch transition hover:-translate-y-2 duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="border-b border-cyber-glitch/30 pb-4 mb-4 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-cyber-glitch group-hover:animate-pulse">[ÉQUIPE_ROUGE]</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-cyber-text">
+                        <li class="flex items-center hover:text-white transition"><span class="text-cyber-glitch mr-2">>></span> Tests d'intrusion</li>
+                        <li class="flex items-center hover:text-white transition"><span class="text-cyber-glitch mr-2">>></span> Développement d'exploits</li>
+                        <li class="flex items-center hover:text-white transition"><span class="text-cyber-glitch mr-2">>></span> BurpSuite / Metasploit</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card bg-cyber-dark border border-blue-500/50 p-6 rounded-lg shadow-[0_0_10px_rgba(59,130,246,0.5)] group hover:border-blue-500 transition hover:-translate-y-2 duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="border-b border-blue-500/30 pb-4 mb-4 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-blue-500 group-hover:animate-pulse">[ÉQUIPE_BLEUE]</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-cyber-text">
+                        <li class="flex items-center hover:text-white transition"><span class="text-blue-500 mr-2">>></span> Réponse aux incidents</li>
+                        <li class="flex items-center hover:text-white transition"><span class="text-blue-500 mr-2">>></span> SIEM (Splunk, ELK)</li>
+                        <li class="flex items-center hover:text-white transition"><span class="text-blue-500 mr-2">>></span> Analyse de logiciels malveillants</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card bg-cyber-dark border border-cyber-neon/50 p-6 rounded-lg shadow-neon-thin group hover:border-cyber-neon transition hover:-translate-y-2 duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="border-b border-cyber-neon/30 pb-4 mb-4 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-cyber-neon group-hover:animate-pulse">[SÉC_DÉV]</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-cyber-text">
+                        <li class="flex items-center hover:text-white transition"><span class="text-cyber-neon mr-2">>></span> Python / Bash</li>
+                        <li class="flex items-center hover:text-white transition"><span class="text-cyber-neon mr-2">>></span> Inversion C / C++</li>
+                        <li class="flex items-center hover:text-white transition"><span class="text-cyber-neon mr-2">>></span> Admin Linux</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 px-6 bg-cyber-panel/20 border-y border-cyber-neon/10">
+        <div class="max-w-4xl mx-auto" dir="ltr">
+            <h2 class="text-4xl font-bold font-cairo mb-12 text-white" data-aos="fade-right"><span class="text-cyber-neon font-mono text-2xl">cat</span> /var/log/journaux_expérience.log</h2>
+            
+            <div class="border-l-2 border-cyber-neon/30 pl-8 space-y-12 relative">
+                <div class="relative" data-aos="fade-up">
+                    <div class="absolute -left-[41px] top-1 w-4 h-4 bg-cyber-bg border-2 border-cyber-neon rounded-full shadow-neon-thin"></div>
+                    <div class="font-mono text-xs text-cyber-dim mb-1" dir="ltr">[2023 - PRÉSENT]</div>
+                    <h3 class="text-xl font-bold text-cyber-neon font-cairo">Testeur d'intrusion senior (Senior PenTester)</h3>
+                    <p class="text-cyber-text/80 mt-2 font-cairo text-sm">Exécution d'attaques simulées (Red Teaming) sur les infrastructures des grandes entreprises, et rédaction de rapports détaillés pour la direction technique afin de corriger les vulnérabilités critiques.</p>
+                </div>
+                
+                <div class="relative" data-aos="fade-up">
+                    <div class="absolute -left-[41px] top-1 w-4 h-4 bg-cyber-bg border-2 border-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.6)]"></div>
+                    <div class="font-mono text-xs text-cyber-dim mb-1" dir="ltr">[2021 - 2023]</div>
+                    <h3 class="text-xl font-bold text-blue-500 font-cairo">Analyste du centre des opérations de sécurité (SOC Analyst)</h3>
+                    <p class="text-cyber-text/80 mt-2 font-cairo text-sm">Mise sous surveillance et analyse des menaces cybernétiques 24h/24 à l'aide d'outils SIEM, traitement des incidents de sécurité et isolation des appareils piratés.</p>
+                </div>
+
+                <div class="relative" data-aos="fade-up">
+                    <div class="absolute -left-[41px] top-1 w-4 h-4 bg-cyber-bg border-2 border-cyber-glitch rounded-full shadow-glitch"></div>
+                    <div class="font-mono text-xs text-cyber-dim mb-1" dir="ltr">[2019 - 2021]</div>
+                    <h3 class="text-xl font-bold text-cyber-glitch font-cairo">Chercheur en sécurité (Bug Bounty Hunter)</h3>
+                    <p class="text-cyber-text/80 mt-2 font-cairo text-sm">Découverte et signalement de vulnérabilités de sécurité sur des plateformes mondiales (HackerOne, Bugcrowd) et sécurisation des applications web contre les attaques OWASP Top 10.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certs" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto" dir="ltr">
+            <h2 class="text-4xl font-bold font-cairo mb-12 text-white glitch-text" data-text="Certifications et accréditations" data-aos="fade-up"><span class="text-cyber-neon font-mono text-2xl">~/</span> Certifications et accréditations</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-cyber-panel border border-cyber-dim/20 p-6 rounded-xl flex flex-col items-center justify-center text-center hover:border-cyber-neon transition shadow-lg group" data-aos="zoom-in">
+                    <div class="w-16 h-16 rounded-full bg-cyber-dark flex items-center justify-center mb-4 border border-cyber-neon/50 group-hover:shadow-neon-thick group-hover:rotate-12 transition">
+                        <span class="font-bold text-white font-mono">OSCP</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-cyber-neon mb-1 font-mono">Offensive Security</h3>
+                </div>
+                <div class="bg-cyber-panel border border-cyber-dim/20 p-6 rounded-xl flex flex-col items-center justify-center text-center hover:border-cyber-neon transition shadow-lg group" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-16 h-16 rounded-full bg-cyber-dark flex items-center justify-center mb-4 border border-cyber-neon/50 group-hover:shadow-neon-thick group-hover:rotate-12 transition">
+                        <span class="font-bold text-white font-mono">CEH</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-cyber-neon mb-1 font-mono">EC-Council</h3>
+                </div>
+                <div class="bg-cyber-panel border border-cyber-dim/20 p-6 rounded-xl flex flex-col items-center justify-center text-center hover:border-cyber-neon transition shadow-lg group" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-16 h-16 rounded-full bg-cyber-dark flex items-center justify-center mb-4 border border-cyber-neon/50 group-hover:shadow-neon-thick group-hover:rotate-12 transition">
+                        <span class="font-bold text-white font-mono">Sec+</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-cyber-neon mb-1 font-mono">CompTIA</h3>
+                </div>
+                <div class="bg-cyber-panel border border-cyber-dim/20 p-6 rounded-xl flex flex-col items-center justify-center text-center hover:border-cyber-neon transition shadow-lg group" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="w-16 h-16 rounded-full bg-cyber-dark flex items-center justify-center mb-4 border border-cyber-neon/50 group-hover:shadow-neon-thick group-hover:rotate-12 transition">
+                        <span class="font-bold text-white font-mono">HTB</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-cyber-neon mb-1 font-mono">HackTheBox Pro</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 bg-cyber-panel/20 border-y border-cyber-neon/10">
+        <div class="max-w-7xl mx-auto" dir="ltr">
+            <h2 class="text-4xl font-bold font-cairo mb-12 text-white" data-aos="fade-up"><span class="text-cyber-neon font-mono text-2xl">./</span> Projets et outils</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="glass-card bg-cyber-dark border border-cyber-dim/30 p-6 rounded-xl group relative flex flex-col h-full hover:border-cyber-neon transition-all duration-300" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 bg-cyber-neon text-black font-mono text-xs px-2 py-1 rounded-bl-lg font-bold">PYTHON</div>
+                    <h3 class="text-2xl font-bold font-cairo text-white mb-3 mt-4 group-hover:text-cyber-neon transition">Outil AutoEnum</h3>
+                    <p class="text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed">Script avancé qui automatise le processus de collecte d'informations, l'analyse des ports et les lie automatiquement aux bases de données de vulnérabilités.</p>
+                    <div class="mt-auto flex justify-end">
+                        <a href="#" class="font-mono text-xs text-cyber-neon border border-cyber-neon px-4 py-2 rounded hover:bg-cyber-neon hover:text-black transition">Dépôt GitHub</a>
+                    </div>
+                </div>
+
+                <div class="glass-card bg-cyber-dark border border-cyber-dim/30 p-6 rounded-xl group relative flex flex-col h-full hover:border-cyber-glitch transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 bg-cyber-glitch text-white font-mono text-xs px-2 py-1 rounded-bl-lg font-bold">RECHERCHE</div>
+                    <h3 class="text-2xl font-bold font-cairo text-white mb-3 mt-4 group-hover:text-cyber-glitch transition">Analyse WannaCry</h3>
+                    <p class="text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed">Rapport technique approfondi sur l'ingénierie inverse d'un échantillon de ransomware, et extraction des indicateurs d'intrusion (IoCs).</p>
+                    <div class="mt-auto flex justify-end">
+                        <a href="#" class="font-mono text-xs text-cyber-glitch border border-cyber-glitch px-4 py-2 rounded hover:bg-cyber-glitch hover:text-white transition">Lire le rapport</a>
+                    </div>
+                </div>
+
+                <div class="glass-card bg-cyber-dark border border-cyber-dim/30 p-6 rounded-xl group relative flex flex-col h-full hover:border-blue-500 transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 bg-blue-500 text-white font-mono text-xs px-2 py-1 rounded-bl-lg font-bold">DÉFENSE</div>
+                    <h3 class="text-2xl font-bold font-cairo text-white mb-3 mt-4 group-hover:text-blue-500 transition">SIEM Home Lab</h3>
+                    <p class="text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed">Construction d'un environnement de laboratoire complet utilisant Splunk pour simuler de réelles attaques et rédiger des règles d'alerte (Alert Rules).</p>
+                    <div class="mt-auto flex justify-end">
+                        <a href="#" class="font-mono text-xs text-blue-500 border border-blue-500 px-4 py-2 rounded hover:bg-blue-500 hover:text-white transition">Voir Arch</a>
+                    </div>
+                </div>
+
+                <!-- Nouveaux Projets Ajoutés -->
+                <div class="glass-card bg-cyber-dark border border-cyber-dim/30 p-6 rounded-xl group relative flex flex-col h-full hover:border-[#ffbd2e] transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 bg-[#ffbd2e] text-black font-mono text-xs px-2 py-1 rounded-bl-lg font-bold">RED TEAM</div>
+                    <h3 class="text-2xl font-bold font-cairo text-white mb-3 mt-4 group-hover:text-[#ffbd2e] transition">Framework C2 Furtif</h3>
+                    <p class="text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed">Développement d'un serveur de commande et de contrôle (C2) personnalisé avec des agents chiffrés pour simuler des attaques persistantes avancées (APT).</p>
+                    <div class="mt-auto flex justify-end">
+                        <a href="#" class="font-mono text-xs text-[#ffbd2e] border border-[#ffbd2e] px-4 py-2 rounded hover:bg-[#ffbd2e] hover:text-black transition">Dépôt GitHub</a>
+                    </div>
+                </div>
+
+                <div class="glass-card bg-cyber-dark border border-cyber-dim/30 p-6 rounded-xl group relative flex flex-col h-full hover:border-[#ff5f56] transition-all duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="absolute top-0 right-0 bg-[#ff5f56] text-white font-mono text-xs px-2 py-1 rounded-bl-lg font-bold">SOCIAL ENG</div>
+                    <h3 class="text-2xl font-bold font-cairo text-white mb-3 mt-4 group-hover:text-[#ff5f56] transition">Simulateur de Phishing</h3>
+                    <p class="text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed">Plateforme de test d'hameçonnage interne permettant de générer des campagnes ciblées et de mesurer le taux de compromission des employés.</p>
+                    <div class="mt-auto flex justify-end">
+                        <a href="#" class="font-mono text-xs text-[#ff5f56] border border-[#ff5f56] px-4 py-2 rounded hover:bg-[#ff5f56] hover:text-white transition">Voir Démo</a>
+                    </div>
+                </div>
+
+                <div class="glass-card bg-cyber-dark border border-cyber-dim/30 p-6 rounded-xl group relative flex flex-col h-full hover:border-[#27c93f] transition-all duration-300" data-aos="fade-up" data-aos-delay="500">
+                    <div class="absolute top-0 right-0 bg-[#27c93f] text-black font-mono text-xs px-2 py-1 rounded-bl-lg font-bold">DEV_SEC</div>
+                    <h3 class="text-2xl font-bold font-cairo text-white mb-3 mt-4 group-hover:text-[#27c93f] transition">Web Vuln Scanner</h3>
+                    <p class="text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed">Outil d'automatisation d'audit de sécurité web qui intègre nmap, dirb et des scripts personnalisés pour identifier les failles critiques.</p>
+                    <div class="mt-auto flex justify-end">
+                        <a href="#" class="font-mono text-xs text-[#27c93f] border border-[#27c93f] px-4 py-2 rounded hover:bg-[#27c93f] hover:text-black transition">Dépôt GitHub</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10" data-aos="zoom-in" dir="ltr">
+            <h2 class="text-4xl font-bold font-cairo mb-6 text-white glitch-text" data-text="Envoi de paquet de données"><span class="text-cyber-neon font-mono text-2xl">root@contact:~#</span> Envoi de paquet de données</h2>
+            <p class="text-cyber-dim font-cairo mb-10 text-lg">Vous recherchez une consultation de sécurité, un test d'intrusion pour votre application ou souhaitez rejoindre votre équipe ? La connexion est cryptée et sécurisée.</p>
+            
+            <form class="space-y-6 glass-card bg-cyber-dark/80 p-8 border border-cyber-neon/20 rounded-xl shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-cyber-neon/50 animate-[scanline_3s_linear_infinite] shadow-[0_0_10px_#00ff41]"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="text" placeholder="[Nom / Entité]" class="w-full bg-black border border-cyber-dim/30 p-4 text-white focus:outline-none focus:border-cyber-neon transition rounded font-cairo font-bold hover:border-cyber-dim/70">
+                    <input type="email" placeholder="[Courriel de réponse]" class="w-full bg-black border border-cyber-dim/30 p-4 text-white focus:outline-none focus:border-cyber-neon transition rounded font-cairo font-bold hover:border-cyber-dim/70">
+                </div>
+                <input type="text" placeholder="[Type de mission / Sujet]" class="w-full bg-black border border-cyber-dim/30 p-4 text-white focus:outline-none focus:border-cyber-neon transition rounded font-cairo font-bold hover:border-cyber-dim/70">
+                <textarea rows="5" placeholder="[Entrez ici les détails de la vulnérabilité ou l'offre d'emploi...]" class="w-full bg-black border border-cyber-dim/30 p-4 text-cyber-neon focus:outline-none focus:border-cyber-neon transition rounded font-mono resize-none hover:border-cyber-dim/70"></textarea>
+                
+                <button type="submit" class="neon-btn font-mono text-lg px-10 py-4 font-bold rounded w-full group overflow-hidden relative">
+                    <span class="absolute inset-0 w-full h-full bg-cyber-neon/10 transform -translate-x-full group-hover:translate-x-full transition-transform duration-500"></span>
+                    <span class="relative z-10 flex justify-center items-center">
+                        EXÉCUTER_CHARGE_UTILE
+                    </span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="text-center py-10 px-6 border-t border-cyber-neon/20 bg-black relative">
+        <div class="flex justify-center space-x-6 mb-6" dir="ltr">
+            <a href="#" class="text-cyber-dim hover:text-white transition font-mono text-sm flex items-center hover:scale-110 transform">
+                <span class="mr-2 text-white">git</span>GitHub
+            </a>
+            <a href="#" class="text-cyber-dim hover:text-blue-500 transition font-mono text-sm flex items-center hover:scale-110 transform">
+                <span class="mr-2 text-blue-500">in</span>LinkedIn
+            </a>
+            <a href="#" class="text-cyber-dim hover:text-cyber-neon transition font-mono text-sm flex items-center hover:scale-110 transform">
+                <span class="mr-2 text-cyber-neon">htb</span>HackTheBox
+            </a>
+        </div>
+        <p class="text-cyber-dim font-mono text-xs" dir="ltr">
+            <span class="text-cyber-neon">© 2026</span> SYSTÈME SÉCURISÉ PAR <span class="text-white">MOHAMED AIT BELLA</span>. TOUS DROITS RÉSERVÉS.
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <script>
+        // تفعيل AOS للحركات عند النزول
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800
+        });
+
+        // تفعيل تأثير الكتابة (Typed.js)
+        var options = {
+            strings: ['Équipe Rouge', 'Chercheur en sécurité', 'Bug Bounty Hunter', 'Administrateur système'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true,
+            cursorChar: '_',
+        };
+        var typed = new Typed('#typed-text', options);
+
+        // تفعيل خلفية الجزيئات (Particles.js) بستايل المصفوفة (Matrix/Nodes)
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 40, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00ff41" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.2, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#00ff41",
+                    "opacity": 0.1,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } },
+                    "push": { "particles_nb": 4 }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>

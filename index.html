@@ -3,161 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Expert Cybersécurité</title>
+    <title>Portfolio | Mohamed Ait Bella - Cybersécurité</title>
     
     <!-- CSS & Fonts -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Alpine.js (Core Logic) - Added defer to fix execution order -->
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Alpine.js (Core Logic) -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
     <!-- 
     ========================================================================================
-       🚀 لوحة التحكم الخاصة بك (CONTROL PANEL) 🚀
-       أهلا بك يا صديقي! هاد البلاصة هي الوحيدة اللي غادي تعدل فيها.
-       أي حاجة بدلتيهنا هنا (بين علامات التنصيص "") غادي تبدل فالموقع كامل أوتماتيكياً.
+      CONTROL PANEL) 
     ========================================================================================
     -->
     <script>
         const CONFIG_DATA = {
-            
-            // 1. روابطك الشخصية (Links)
+            // 1
             links: {
                 github: "https://github.com/mohamed-aitbella",
                 linkedin: "https://www.linkedin.com/in/mohamed-ait-bella-cyber/",
-                hackthebox: "https://app.hackthebox.com/users/12345",
-                email: "mohamedaitbella2006@gmail.com",
-                cv_fr: "mon_cv_francais.pdf", // رابط السيفي بالفرنسية
-                cv_en: "my_resume_english.pdf" // رابط السيفي بالإنجليزية
+                email: "mailto:mohamedaitbella2006@gmail.com",
+                cv_fr: "CV Mohamed ait bella  - Cybersécurité.pdf", 
+                cv_en: "CV Mohamed ait bella  - Cybersécurité.pdf",
+                profile_image:"profile link.png"
             },
 
-            // 2. المحتوى باللغة الفرنسية (French Content)
+            // 2. (French Content)
             fr: {
-                nav: { whoami: "./qui_suis_je", skills: "./compétences", logs: "./journaux", certs: "./certifications", projects: "./projets", contact: "./contact" },
+                nav: { whoami: "./qui_suis_je", skills: "./compétences", logs: "./parcours", certs: "./certifications", projects: "./projets", contact: "./contact" },
                 
                 hero: {
-                    status: "CONNEXION_SÉCURISÉE_ÉTABLIE",
-                    firstName: "MOHAMED", // اسمك
-                    lastName: "AIT BELLA",  // نسبك
-                    // هادو التخصصات اللي كيتكتبو بوحدهم فالبداية
-                    roles: ['Testeur d\'Intrusion.', 'Opérateur Red Team.', 'Chercheur en Vulnérabilités.', 'Analyste SOC.'],
-                    bio: "Spécialiste en cybersécurité et piratage éthique. Je travaille sur la simulation d'attaques avancées (APT), la découverte de vulnérabilités Zero-Day, et la sécurisation des infrastructures critiques. Ma passion est de déconstruire des systèmes complexes pour les rendre impénétrables.",
-                    btnContact: "[ INITIER_CONTACT ]",
+                    status: "RECHERCHE_STAGE_PFE_2027",
+                    firstName: "MOHAMED",
+                    lastName: "AIT BELLA",
+                    roles: ['Étudiant en Cybersécurité.', 'Passionné d\'Infrastructure.', 'Audit & Sécurité Réseau.', 'Automatisation DevSecOps.'],
+                    bio: "Étudiant en 3ème année de Licence en Cybersécurité. Passionné par la protection des infrastructures, je suis à la recherche d'un stage de fin d'études (PFE) de 2 à 3 mois (à partir de Février 2027). Mon objectif est de mettre en pratique mes compétences académiques en audit, administration réseau et automatisation.",
+                    btnContact: "[ CONTACTER_POUR_STAGE ]",
                     btnCv: "TÉLÉCHARGER_CV.pdf"
                 },
 
                 stats: [
-                    { value: "08+", label: "Vulnérabilités (CVEs)", color: "text-cyber-neon" },
-                    { value: "10+", label: "Rapports de Pentest", color: "text-blue-500" },
-                    { value: "24/7", label: "Surveillance & Rép.", color: "text-cyber-glitch" },
-                    { value: "10K", label: "Lignes de code", color: "text-white" }
+                    { value: "3ème", label: "Année de Licence", color: "text-cyber-neon" },
+                    { value: "04", label: "Projets Techniques", color: "text-cyan-400" },
+                    { value: "04", label: "Certifications Pro", color: "text-cyber-glitch" },
+                    { value: "10+", label: "Outils & Langages", color: "text-white" }
                 ],
 
                 skillsTitle: "Arsenal Technique",
                 skills: [
-                    { category: "[RED_TEAM]", color: "text-cyber-glitch", border: "border-cyber-glitch", hover: "hover:border-cyber-glitch", items: ["Tests d'Intrusion (Pentest)", "Développement d'Exploits", "BurpSuite / Metasploit", "Social Engineering"] },
-                    { category: "[BLUE_TEAM]", color: "text-blue-500", border: "border-blue-500", hover: "hover:border-blue-500", items: ["Réponse aux Incidents", "Analyse de Trafic Réseau", "SIEM (Splunk, ELK)", "Analyse de Malware"] },
-                    { category: "[DEV_SEC]", color: "text-cyber-neon", border: "border-cyber-neon", hover: "hover:border-cyber-neon", items: ["Python / Bash", "Ingénierie Inverse C/C++", "Administration Linux", "Automatisation Sec"] }
+                    { category: "[SYSTÈMES_&_RÉSEAUX]", color: "text-cyber-glitch", border: "border-cyber-glitch", hover: "hover:border-cyber-glitch", items: ["Linux (Kali/Ubuntu), Windows", "TCP/IP, Modèle OSI", "Routage, Switching, VLAN", "Wireshark, Packet Tracer, GNS3"] },
+                    { category: "[SÉCURITÉ]", color: "text-cyan-400", border: "border-cyan-400/50", hover: "hover:border-cyan-400", items: ["Audit de Sécurité (Kill Chain)", "Analyse de Vulnérabilités", "Kali Linux, Metasploit", "Nessus, Sécurité de base"] },
+                    { category: "[DÉV_&_DATA]", color: "text-cyber-neon", border: "border-cyber-neon/50", hover: "hover:border-cyber-neon", items: ["Python, C, Bash", "HTML/CSS, SQL", "CI/CD (GitHub Actions)", "Docker, Scikit-Learn (ML)"] }
                 ],
 
-                expTitle: "cat /var/log/experience.log",
+                expTitle: "cat /var/log/parcours.log",
                 experience: [
-                    { period: "[2026 - PRÉSENT]", title: "Senior PenTester", company: "Entreprise Alpha", desc: "Exécution de simulations d'attaques (Red Teaming) sur des infrastructures critiques et rédaction de rapports détaillés de correction.", color: "bg-cyber-neon border-cyber-neon" },
-                    { period: "[2025 - 2026]", title: "Analyste SOC", company: "CyberDefense Corp", desc: "Surveillance des menaces 24/7 via des outils SIEM, isolation des machines compromises et réponse aux incidents.", color: "bg-blue-500 border-blue-500" },
-                    { period: "[2024 - 2025]", title: "Bug Bounty Hunter", company: "HackerOne", desc: "Découverte et signalement de failles (OWASP Top 10) pour des plateformes mondiales, sécurisation d'applications web.", color: "bg-cyber-glitch border-cyber-glitch" },
-                    { period: "[2023 - 2024]", title: "comnde linux", company: "CyberCOMNDE", desc: "SCAN NMAP, isolation des machines compromises et réponse aux incidents.", color: "bg-red-500 border-red-500" }
-
+                    { period: "[Oct 2024 - Présent]", title: "Licence en Cybersécurité et Sécurité Réseau", company: "FSA/FPO - Université Ibn Zohr, Ouarzazate", desc: "Titulaire du DEUG avec Mention Bien. Modules clés : Architecture matérielle, Systèmes et Réseaux, Web et Sécurité, Cryptographie, Programmation Orientée Objet.", color: "bg-cyber-neon border-cyber-neon" },
+                    { period: "[Juin 2024]", title: "Baccalauréat en Sciences Physiques", company: "Lycée Qualifiant El Khawarizmi, Agdz", desc: "Option Français. Acquisition d'une base scientifique solide et résolution de problèmes, essentielle pour l'ingénierie.", color: "bg-cyan-500 border-cyan-500" }
                 ],
 
-                certsTitle: "~/ Certifications & Badges",
+                certsTitle: "~/ Certifications",
                 certs: [
-                    { name: "CISCO", org: "Offensive Security", desc: "Certified Professional" },
-                    { name: "KISDS SKRIPT", org: "EC-Council", desc: "Ethical Hacker" },
-                    { name: "SeC", org: "CompTIA", desc: "Security" },
-                    { name: "HTB", org: "HackTheBox", desc: "Pro Hacker Rank" }
+                    { name: "Ethical Hacker", org: "Cisco Academy", desc: "Mai 2026 - Vulnerability & PenTesting" },
+                    { name: "ISO/IEC 27001", org: "SkillFront", desc: "Mai 2026 - Information Security Associate" },
+                    { name: "Intro to Cybersecurity", org: "Cisco Academy", desc: "Fév 2026 - Cyber Threats & Defense" },
+                    { name: "Data Scientist", org: "365 Data Science", desc: "Nov 2024 - Think Like a Data Scientist" }
                 ],
 
-                projTitle: "./ Projets & Analyses",
+                projTitle: "./ Projets Techniques",
                 projects: [
-                    { tag: "PYTHON", title: "AutoEnum Tool", desc: "Script avancé en Python automatisant la collecte d'informations (Recon), le scan de ports et le croisement avec les bases CVE.", linkText: "Repo GitHub", tagColor: "bg-cyber-neon text-black", borderHover: "hover:border-cyber-neon hover:shadow-neon-thin", textHover: "group-hover:text-cyber-neon" },
-                    { tag: "RECHERCHE", title: "WannaCry Analysis", desc: "Rapport technique approfondi sur l'ingénierie inverse du ransomware WannaCry en Sandbox et extraction des IoC.", linkText: "Lire le Rapport", tagColor: "bg-cyber-glitch text-white", borderHover: "hover:border-cyber-glitch hover:shadow-glitch", textHover: "group-hover:text-cyber-glitch" },
-                    { tag: "DÉFENSE", title: "SIEM Home Lab", desc: "Construction d'un lab avec Splunk et Active Directory, simulation d'attaques réelles (Pass-the-Hash) et création de règles d'alerte.", linkText: "Voir l'Architecture", tagColor: "bg-blue-500 text-white", borderHover: "hover:border-blue-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.6)]", textHover: "group-hover:text-blue-500" }
+                    { tag: "DEVSECOPS", title: "Scanner de Sécurité Auto", desc: "Développement d'un script en Python/Bash automatisant l'analyse de vulnérabilités via Nmap (NSE). Génération automatique de rapports (JSON/Markdown).", linkText: "Repo GitHub", tagColor: "bg-cyber-neon text-black", borderHover: "hover:border-cyber-neon hover:shadow-neon-thin", textHover: "group-hover:text-cyber-neon" },
+                    { tag: "ML/DOCKER", title: "Moteur SIEM Hybride", desc: "Détection d'anomalies réseau par Machine Learning (Isolation Forest, 85% de précision). Initiation à la conteneurisation de la solution avec Docker.", linkText: "Voir l'Architecture", tagColor: "bg-cyber-glitch text-white", borderHover: "hover:border-cyber-glitch hover:shadow-glitch", textHover: "group-hover:text-cyber-glitch" },
+                    { tag: "PENTEST", title: "Audit Réseau (ASRDE)", desc: "Audit (Kill Chain) sur un lab simulé (AD, pfSense) avec Kali et Metasploit. Proposition d'un plan de remédiation : Segmentation VLAN, durcissement GPO (MFA).", linkText: "Détails de l'Audit", tagColor: "bg-cyan-500 text-white", borderHover: "hover:border-cyan-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.6)]", textHover: "group-hover:text-cyan-400" },
+                    { tag: "RÉSEAU", title: "Architecture LAN", desc: "Conception d'architectures réseaux sécurisées sous Cisco Packet Tracer (Routage, Switching). Analyse du trafic et inspection des paquets avec Wireshark.", linkText: "Détails Réseau", tagColor: "bg-neutral-500 text-white", borderHover: "hover:border-neutral-500 hover:shadow-[0_0_15px_rgba(163,163,163,0.6)]", textHover: "group-hover:text-neutral-300" }
                 ],
 
                 contact: {
                     title: "Envoyer un Paquet",
-                    desc: "Vous recherchez une consultation de sécurité, un pentest, ou un expert pour votre équipe ? La connexion est chiffrée de bout en bout.",
-                    phName: "[ Nom / Organisation ]",
+                    desc: "Vous recherchez un stagiaire PFE (2 à 3 mois) motivé pour accompagner votre équipe technique dans la sécurisation de votre SI ? N'hésitez pas à me contacter.",
+                    phName: "[ Nom / Entreprise ]",
                     phEmail: "[ Email de retour ]",
-                    phSubject: "[ Objet / Mission ]",
-                    phMsg: "[ Saisissez les détails de la faille ou de l'offre ici... ]",
-                    btnSend: "EXÉCUTER_PAYLOAD"
+                    phSubject: "[ Objet / Offre de Stage ]",
+                    phMsg: "[ Saisissez les détails de l'offre de stage ici... ]",
+                    btnSend: "ENVOYER_DEMANDE"
                 },
 
                 footer: "SYSTÈME SÉCURISÉ PAR",
                 rights: "TOUS DROITS RÉSERVÉS."
             },
 
-            // 3. المحتوى باللغة الإنجليزية (English Content)
+            // 3. اEnglish Content)
             en: {
-                nav: { whoami: "./whoami", skills: "./skills", logs: "./logs", certs: "./certs", projects: "./projects", contact: "./contact" },
+                nav: { whoami: "./whoami", skills: "./skills", logs: "./education", certs: "./certs", projects: "./projects", contact: "./contact" },
                 
                 hero: {
-                    status: "SECURE_CONNECTION_ESTABLISHED",
+                    status: "LOOKING_FOR_INTERNSHIP_2027",
                     firstName: "MOHAMED",
                     lastName: "AIT BELLA",
-                    roles: ['Penetration Tester.', 'Red Team Operator.', 'Vulnerability Researcher.', 'SOC Analyst.'],
-                    bio: "Cybersecurity Specialist and Ethical Hacker. I focus on Advanced Persistent Threat (APT) simulations, Zero-Day vulnerability discovery, and securing critical infrastructures. My passion is deconstructing complex systems to build them impenetrable.",
+                    roles: ['Cybersecurity Student.', 'Infrastructure Enthusiast.', 'Audit & Network Security.', 'DevSecOps Automation.'],
+                    bio: "3rd-year Bachelor's student in Cybersecurity. Passionate about protecting infrastructures, I am looking for a graduation internship (PFE) of 2 to 3 months starting February 2027. My goal is to apply my academic skills in auditing, network administration, and automation.",
                     btnContact: "[ INITIATE_CONTACT ]",
                     btnCv: "DOWNLOAD_CV.pdf"
                 },
 
                 stats: [
-                    { value: "15+", label: "Vulnerabilities (CVEs)", color: "text-cyber-neon" },
-                    { value: "50+", label: "Pentest Reports", color: "text-blue-500" },
-                    { value: "24/7", label: "Monitoring & Resp.", color: "text-cyber-glitch" },
-                    { value: "10K", label: "Secured Code Lines", color: "text-white" }
+                    { value: "3rd", label: "Year Student", color: "text-cyber-neon" },
+                    { value: "04", label: "Technical Projects", color: "text-cyan-400" },
+                    { value: "04", label: "Pro Certifications", color: "text-cyber-glitch" },
+                    { value: "10+", label: "Tools & Languages", color: "text-white" }
                 ],
 
                 skillsTitle: "Technical Arsenal",
                 skills: [
-                    { category: "[RED_TEAM]", color: "text-cyber-glitch", border: "border-cyber-glitch", hover: "hover:border-cyber-glitch", items: ["Penetration Testing", "Exploit Development", "BurpSuite / Metasploit", "Social Engineering"] },
-                    { category: "[BLUE_TEAM]", color: "text-blue-500", border: "border-blue-500", hover: "hover:border-blue-500", items: ["Incident Response", "Network Traffic Analysis", "SIEM (Splunk, ELK)", "Malware Analysis"] },
-                    { category: "[DEV_SEC]", color: "text-cyber-neon", border: "border-cyber-neon", hover: "hover:border-cyber-neon", items: ["Python / Bash", "C/C++ Reverse Eng.", "Linux Administration", "Sec Automation"] }
+                    { category: "[SYSTEMS_&_NETWORKS]", color: "text-cyber-glitch", border: "border-cyber-glitch", hover: "hover:border-cyber-glitch", items: ["Linux (Kali/Ubuntu), Windows", "TCP/IP, OSI Model", "Routing, Switching, VLAN", "Wireshark, Packet Tracer, GNS3"] },
+                    { category: "[SECURITY]", color: "text-cyan-400", border: "border-cyan-400/50", hover: "hover:border-cyan-400", items: ["Security Audit (Kill Chain)", "Vulnerability Analysis", "Kali Linux, Metasploit", "Nessus, Basic Security"] },
+                    { category: "[DEV_&_DATA]", color: "text-cyber-neon", border: "border-cyber-neon/50", hover: "hover:border-cyber-neon", items: ["Python, C, Bash", "HTML/CSS, SQL", "CI/CD (GitHub Actions)", "Docker, Scikit-Learn (ML)"] }
                 ],
 
-                expTitle: "cat /var/log/experience.log",
+                expTitle: "cat /var/log/education.log",
                 experience: [
-                    { period: "[2023 - PRESENT]", title: "Senior PenTester", company: "Alpha Corp", desc: "Executing Red Teaming attack simulations on enterprise infrastructures and writing detailed technical mitigation reports.", color: "bg-cyber-neon border-cyber-neon" },
-                    { period: "[2021 - 2023]", title: "SOC Analyst", company: "CyberDefense Corp", desc: "24/7 threat monitoring via SIEM tools, containing compromised hosts, and performing incident response.", color: "bg-blue-500 border-blue-500" },
-                    { period: "[2019 - 2021]", title: "Bug Bounty Hunter", company: "HackerOne", desc: "Discovering and reporting vulnerabilities (OWASP Top 10) on global platforms, securing web applications.", color: "bg-cyber-glitch border-cyber-glitch" }
+                    { period: "[Oct 2024 - Present]", title: "Bachelor in Cybersecurity & Network Security", company: "FSA/FPO - Ibn Zohr University, Ouarzazate", desc: "Obtained DEUG with Honors. Key modules: Hardware Architecture, Systems & Networks, Web Security, Cryptography, Object-Oriented Programming.", color: "bg-cyber-neon border-cyber-neon" },
+                    { period: "[June 2024]", title: "High School Diploma in Physics", company: "El Khawarizmi High School, Agdz", desc: "French Option. Acquired a solid scientific foundation and problem-solving skills essential for engineering.", color: "bg-cyan-500 border-cyan-500" }
                 ],
 
-                certsTitle: "~/ Certifications & Badges",
+                certsTitle: "~/ Certifications",
                 certs: [
-                    { name: "OSCP", org: "Offensive Security", desc: "Certified Professional" },
-                    { name: "CEH", org: "EC-Council", desc: "Ethical Hacker" },
-                    { name: "Sec+", org: "CompTIA", desc: "Security+" },
-                    { name: "HTB", org: "HackTheBox", desc: "Pro Hacker Rank" }
+                    { name: "Ethical Hacker", org: "Cisco Academy", desc: "May 2026 - Vulnerability & PenTesting" },
+                    { name: "ISO/IEC 27001", org: "SkillFront", desc: "May 2026 - Information Security Associate" },
+                    { name: "Intro to Cybersecurity", org: "Cisco Academy", desc: "Feb 2026 - Cyber Threats & Defense" },
+                    { name: "Data Scientist", org: "365 Data Science", desc: "Nov 2024 - Think Like a Data Scientist" }
                 ],
 
-                projTitle: "./ Projects & Analyses",
+                projTitle: "./ Technical Projects",
                 projects: [
-                    { tag: "PYTHON", title: "AutoEnum Tool", desc: "Advanced Python script automating information gathering, port scanning, and cross-referencing with CVE databases.", linkText: "GitHub Repo", tagColor: "bg-cyber-neon text-black", borderHover: "hover:border-cyber-neon hover:shadow-neon-thin", textHover: "group-hover:text-cyber-neon" },
-                    { tag: "RESEARCH", title: "WannaCry Analysis", desc: "In-depth technical reverse engineering report of the WannaCry ransomware sample in a Sandbox, extracting IoCs.", linkText: "Read Report", tagColor: "bg-cyber-glitch text-white", borderHover: "hover:border-cyber-glitch hover:shadow-glitch", textHover: "group-hover:text-cyber-glitch" },
-                    { tag: "DEFENSE", title: "SIEM Home Lab", desc: "Built a complete lab with Splunk and Active Directory, simulated real attacks (Pass-the-Hash) to create accurate alert rules.", linkText: "View Architecture", tagColor: "bg-blue-500 text-white", borderHover: "hover:border-blue-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.6)]", textHover: "group-hover:text-blue-500" }
+                    { tag: "DEVSECOPS", title: "Auto Security Scanner", desc: "Python/Bash script automating vulnerability analysis via Nmap (NSE). Automatic generation of audit reports (JSON/Markdown).", linkText: "GitHub Repo", tagColor: "bg-cyber-neon text-black", borderHover: "hover:border-cyber-neon hover:shadow-neon-thin", textHover: "group-hover:text-cyber-neon" },
+                    { tag: "ML/DOCKER", title: "Hybrid SIEM Engine", desc: "Network anomaly detection via Machine Learning (Isolation Forest, 85% accuracy). Containerization of the solution using Docker.", linkText: "View Architecture", tagColor: "bg-cyber-glitch text-white", borderHover: "hover:border-cyber-glitch hover:shadow-glitch", textHover: "group-hover:text-cyber-glitch" },
+                    { tag: "PENTEST", title: "Network Audit (ASRDE)", desc: "Kill Chain audit on a simulated lab (AD, pfSense) using Kali and Metasploit. Proposed mitigation plan: VLAN segmentation, GPO hardening (MFA).", linkText: "Audit Details", tagColor: "bg-cyan-500 text-white", borderHover: "hover:border-cyan-500 hover:shadow-[0_0_15px_rgba(59,130,246,0.6)]", textHover: "group-hover:text-cyan-400" },
+                    { tag: "NETWORK", title: "LAN Architecture", desc: "Design of secure network architectures using Cisco Packet Tracer (Routing, Switching). Traffic analysis and packet inspection with Wireshark.", linkText: "Network Details", tagColor: "bg-neutral-500 text-white", borderHover: "hover:border-neutral-500 hover:shadow-[0_0_15px_rgba(163,163,163,0.6)]", textHover: "group-hover:text-neutral-300" }
                 ],
 
                 contact: {
                     title: "Send Data Packet",
-                    desc: "Looking for a security consultation, a pentest for your app, or an expert for your team? Connection is end-to-end encrypted.",
-                    phName: "[ Name / Entity ]",
-                    phEmail: "[ Reply Email ]",
-                    phSubject: "[ Mission / Subject ]",
-                    phMsg: "[ Enter vulnerability details or job offer here... ]",
-                    btnSend: "EXECUTE_PAYLOAD"
+                    desc: "Looking for a motivated intern (2-3 months PFE) to support your technical team in securing your Information System? Feel free to contact me.",
+                    phName: "[ Name / Company ]",
+                    phEmail: "[ Contact Email ]",
+                    phSubject: "[ Subject / Internship Offer ]",
+                    phMsg: "[ Enter internship details here... ]",
+                    btnSend: "SEND_REQUEST"
                 },
 
                 footer: "SYSTEM SECURED BY",
@@ -165,11 +160,101 @@
             }
         };
 
-        // Alpine Logic (Moved to global scope to prevent ReferenceErrors)
+        // Pure Web Audio API Synthesizer
+        const CyberAudio = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            playClick() {
+                if (!this.enabled) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1200, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.04, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.08);
+            },
+            playHover() {
+                if (!this.enabled) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, this.ctx.currentTime);
+                gain.gain.setValueAtTime(0.02, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.03);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.03);
+            },
+            playSuccess() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const playBeep = (freq, time, dur) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, time);
+                    gain.gain.setValueAtTime(0.04, time);
+                    gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+                    osc.start(time);
+                    osc.stop(time + dur);
+                };
+                playBeep(600, now, 0.1);
+                playBeep(800, now + 0.08, 0.1);
+                playBeep(1200, now + 0.16, 0.25);
+            },
+            playHacked() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(100, now);
+                osc.frequency.linearRampToValueAtTime(600, now + 0.3);
+                osc.frequency.linearRampToValueAtTime(200, now + 0.6);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.linearRampToValueAtTime(0.08, now + 0.3);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+                osc.start(now);
+                osc.stop(now + 0.8);
+            }
+        };
+
         function portfolioApp() {
             return {
                 lang: 'fr',
                 links: CONFIG_DATA.links,
+                audioEnabled: true,
+                mobileMenuOpen: false,
+                hackedOverlay: false,
+                matrixActive: false,
+
+                // Shell Terminal States
+                terminalInput: '',
+                terminalCommandHistory: [],
+                terminalHistory: [
+                    { text: "=== AIT BELLA OS [v3.0.1] ===", type: "success" },
+                    { text: "Connexion sécurisée établie avec succès.", type: "system" },
+                    { text: "Tapez 'help' pour explorer mon profil interactif !", type: "cyan" }
+                ],
                 
                 get data() {
                     return CONFIG_DATA[this.lang];
@@ -181,9 +266,22 @@
                     });
                 },
 
+                toggleAudio() {
+                    this.audioEnabled = !this.audioEnabled;
+                    CyberAudio.enabled = this.audioEnabled;
+                    if(this.audioEnabled) {
+                        CyberAudio.playSuccess();
+                    }
+                },
+
                 toggleLanguage() {
+                    this.playClick();
                     this.lang = this.lang === 'fr' ? 'en' : 'fr';
-                    
+                    const greeting = this.lang === 'fr' 
+                        ? 'Langue modifiée en Français. Terminal prêt.' 
+                        : 'Language switched to English. Terminal ready.';
+                    this.pushTerminalLog(greeting, "system");
+
                     this.$nextTick(() => {
                         this.initLibs();
                     });
@@ -200,188 +298,408 @@
                     setTimeout(() => AOS.refresh(), 100);
 
                     VanillaTilt.init(document.querySelectorAll("[data-tilt]"), { 
-                        max: 5, speed: 400, glare: true, "max-glare": 0.05 
+                        max: 8, speed: 400, glare: true, "max-glare": 0.15 
                     });
+                },
+
+                playClick() { CyberAudio.playClick(); },
+                playHover() { CyberAudio.playHover(); },
+
+                pushTerminalLog(text, type = "normal") {
+                    this.terminalHistory.push({ text, type });
+                    this.$nextTick(() => {
+                        const container = this.$refs.terminalBody;
+                        if (container) container.scrollTop = container.scrollHeight;
+                    });
+                },
+
+                // Shell Commands Engine
+                executeCommand() {
+                    const cmd = this.terminalInput.trim().toLowerCase();
+                    if (!cmd) return;
+                    this.playClick();
+                    
+                    this.pushTerminalLog(`guest@ait-bella:~$ ${this.terminalInput}`, "user");
+                    this.terminalCommandHistory.push(this.terminalInput);
+                    
+                    switch (cmd) {
+                        case 'help':
+                            this.pushTerminalLog("Commandes Disponibles :", "success");
+                            this.pushTerminalLog("  neofetch  - Spécifications du système et profil", "normal");
+                            this.pushTerminalLog("  skills    - Liste des compétences techniques", "normal");
+                            this.pushTerminalLog("  matrix    - Active/Désactive la pluie de code matrix", "normal");
+                            this.pushTerminalLog("  clear     - Nettoie la console", "normal");
+                            this.pushTerminalLog("  sudo root - Attention ! Accès root confidentiel", "danger");
+                            break;
+                        case 'neofetch':
+                            this.pushTerminalLog("      _--_     Mohamed Ait Bella", "success");
+                            this.pushTerminalLog("     / o o \\   ------------------", "success");
+                            this.pushTerminalLog("    \\  __  /   Role: Étudiant en Cybersécurité", "success");
+                            this.pushTerminalLog("  -'-'    '-'- OS: Kali/Ubuntu Linux", "success");
+                            this.pushTerminalLog("               Status: Recherche Stage PFE", "success");
+                            this.pushTerminalLog("               Certifications: Cisco, SkillFront", "success");
+                            break;
+                        case 'skills':
+                            this.pushTerminalLog("--- ARSENAL DE COMPÉTENCES ---", "cyan");
+                            this.data.skills.forEach(s => {
+                                this.pushTerminalLog(`${s.category}: ${s.items.join(', ')}`, "normal");
+                            });
+                            break;
+                        case 'matrix':
+                            this.matrixActive = !this.matrixActive;
+                            if (this.matrixActive) {
+                                initMatrixRain();
+                                this.pushTerminalLog("Réseau Matrix activé.", "success");
+                            } else {
+                                this.pushTerminalLog("Réseau Matrix désactivé.", "system");
+                            }
+                            break;
+                        case 'clear':
+                            this.terminalHistory = [];
+                            break;
+                        case 'sudo root':
+                            CyberAudio.playHacked();
+                            this.hackedOverlay = true;
+                            this.pushTerminalLog("[ALERT] TENTATIVE D'ACCÈS ROOT DÉTECTÉE...", "danger");
+                            setTimeout(() => {
+                                this.hackedOverlay = false;
+                                this.pushTerminalLog("[SUCCESS] Système stabilisé. Accès Root refusé, mode invité maintenu.", "success");
+                            }, 3500);
+                            break;
+                        default:
+                            this.pushTerminalLog(`Erreur: Commande '${cmd}' inconnue. Tapez 'help'.`, "danger");
+                    }
+
+                    this.terminalInput = '';
+                },
+
+                handleImageError() {
+                    this.$refs.mainProfileImage.style.display = 'none';
+                    this.$refs.avatarFallback.classList.remove('hidden');
                 }
             };
         }
     </script>
-    <!-- ======================= نهاية لوحة التحكم ======================= -->
 
-    <!-- إعدادات التصميم (Tailwind Config) -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: { mono: ['"Fira Code"', 'monospace'], cairo: ['"Cairo"', 'sans-serif'] },
-                    colors: { cyber: { bg: '#050505', panel: 'rgba(17, 17, 17, 0.85)', neon: '#00ff41', glitch: '#ff003c', text: '#e0e0e0', dim: '#888888', dark: '#0a0a0a' } },
-                    boxShadow: { 'neon-thin': '0 0 5px rgba(0, 255, 65, 0.4)', 'neon-thick': '0 0 15px rgba(0, 255, 65, 0.6)', 'glitch': '0 0 10px rgba(255, 0, 60, 0.6)' }
+                    colors: { 
+                        cyber: { 
+                            bg: '#030303', 
+                            panel: 'rgba(10, 10, 10, 0.95)', 
+                            neon: '#39ff14', 
+                            glitch: '#ff003c', 
+                            text: '#e2e8f0', 
+                            dim: '#718096', 
+                            dark: '#070707' 
+                        } 
+                    },
+                    boxShadow: { 
+                        'neon-thin': '0 0 8px rgba(57, 255, 20, 0.35)', 
+                        'neon-thick': '0 0 25px rgba(57, 255, 20, 0.7)', 
+                        'glitch': '0 0 15px rgba(255, 0, 60, 0.65)' 
+                    }
                 }
             }
         }
     </script>
+    
     <style>
-        body { font-family: 'Fira Code', 'Cairo', monospace; background-color: #050505; color: #e0e0e0; overflow-x: hidden; 
-            background-image: linear-gradient(rgba(0, 255, 65, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 255, 65, 0.04) 1px, transparent 1px); background-size: 40px 40px; cursor: crosshair; }
-        ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #050505; } ::-webkit-scrollbar-thumb { background: #00ff41; border-radius: 4px; } ::-webkit-scrollbar-thumb:hover { background: #ff003c; } 
-        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; pointer-events: none;}
-        .global-scanner { position: fixed; top: 0; left: 0; width: 100%; height: 2px; background: rgba(0, 255, 65, 0.6); box-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41; opacity: 0.3; animation: globalScan 6s linear infinite; z-index: 9999; pointer-events: none; }
+        body { font-family: 'Fira Code', 'Cairo', monospace; background-color: #030303; color: #e2e8f0; overflow-x: hidden; cursor: crosshair; }
+        
+        /* Sci-Fi Grid Background */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.04) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(57, 255, 20, 0.04) 1px, transparent 1px); 
+            background-size: 50px 50px;
+            background-position: center;
+        }
+
+        ::-webkit-scrollbar { width: 8px; } 
+        ::-webkit-scrollbar-track { background: #030303; } 
+        ::-webkit-scrollbar-thumb { background: #39ff14; border-radius: 4px; border: 2px solid #030303; } 
+        ::-webkit-scrollbar-thumb:hover { background: #ff003c; } 
+        
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; pointer-events: none; }
+        #matrix-canvas { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: 0; pointer-events: none; opacity: 0.15; display: none; }
+        
+        /* Laser scanning line */
+        .global-scanner { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 3px; 
+            background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.8), transparent); 
+            box-shadow: 0 0 15px #39ff14, 0 0 30px #39ff14; 
+            opacity: 0.4; animation: globalScan 8s linear infinite; z-index: 9999; pointer-events: none; 
+        }
         @keyframes globalScan { 0% { top: -10%; } 100% { top: 110%; } }
-        .profile-frame { position: relative; border: 3px solid #00ff41; box-shadow: inset 0 0 30px rgba(0, 255, 65, 0.2), 0 0 25px rgba(0, 255, 65, 0.5); transition: all 0.4s ease-in-out; overflow: hidden; background: #030303; }
-        .profile-frame::before { content: ""; position: absolute; top: -100%; left: 0; width: 100%; height: 3px; background: rgba(0, 255, 65, 0.9); box-shadow: 0 0 15px #00ff41; animation: scanline 2.5s linear infinite; z-index: 10; }
-        @keyframes scanline { 0% { top: -100%; } 100% { top: 100%; } }
-        .profile-frame:hover { animation: glitch-anim 0.3s cubic-bezier(.25,.46,.45,.94) both infinite; border-color: #ff003c; box-shadow: inset 0 0 30px rgba(255, 0, 60, 0.2), 0 0 40px rgba(255, 0, 60, 0.6); }
-        .profile-frame:hover .terminal-icon { color: #ff003c; text-shadow: 0 0 20px #ff003c; animation: blink 0.1s infinite; }
-        @keyframes glitch-anim { 0% { transform: translate(0); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(-2px, -2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(2px, -2px); } 100% { transform: translate(0); } }
+
+        /* Glitch text animation */
         .glitch-text { position: relative; display: inline-block; }
-        .glitch-text:hover::before, .glitch-text:hover::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8; }
-        .glitch-text:hover::before { left: 2px; text-shadow: -2px 0 #ff003c; animation: noise 2s infinite linear alternate-reverse; }
-        .glitch-text:hover::after { left: -2px; text-shadow: -2px 0 #00ff41; animation: noise2 3s infinite linear alternate-reverse; }
+        .glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8; }
+        .glitch-text:hover::before { left: 3px; text-shadow: -2px 0 #ff003c; animation: noise 1.5s infinite linear alternate-reverse; }
+        .glitch-text:hover::after { left: -3px; text-shadow: -2px 0 #39ff14; animation: noise2 2.2s infinite linear alternate-reverse; }
         @keyframes noise { 0%, 100% { clip-path: inset(10% 0 80% 0); } 20% { clip-path: inset(80% 0 10% 0); } 40% { clip-path: inset(30% 0 50% 0); } 60% { clip-path: inset(50% 0 30% 0); } 80% { clip-path: inset(5% 0 90% 0); } }
         @keyframes noise2 { 0%, 100% { clip-path: inset(20% 0 60% 0); } 20% { clip-path: inset(60% 0 20% 0); } 40% { clip-path: inset(10% 0 80% 0); } 60% { clip-path: inset(80% 0 10% 0); } 80% { clip-path: inset(40% 0 50% 0); } }
-        .typed-cursor { font-weight: 100; color: #00ff41; animation: blink 1s infinite; }
+
+        .typed-cursor { font-weight: 100; color: #39ff14; animation: blink 1s infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        .neon-btn { border: 1px solid #00ff41; box-shadow: 0 0 5px rgba(0, 255, 65, 0.3); transition: all 0.3s ease-in-out; position: relative; overflow: hidden; z-index: 1; background: transparent; color: #00ff41; }
-        .neon-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: #00ff41; transition: all 0.4s; z-index: -1; }
+
+        /* Tactical Sci-Fi Military Buttons */
+        .neon-btn { 
+            border: 1px solid #39ff14; 
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.2); 
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+            position: relative; overflow: hidden; z-index: 10; 
+            background: rgba(5, 5, 5, 0.8); color: #39ff14; 
+            clip-path: polygon(8px 0%, 100% 0%, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0% 100%, 0% 8px);
+        }
+        .neon-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: #39ff14; transition: all 0.4s; z-index: -1; }
         .neon-btn:hover::before { left: 0; }
-        .neon-btn:hover { color: #050505; box-shadow: 0 0 20px rgba(0, 255, 65, 0.8); }
-        .terminal-window { background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(5px); border: 1px solid #333; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(0,255,65,0.1); }
-        .terminal-header { background: #1a1a1a; padding: 8px; display: flex; align-items: center; border-bottom: 1px solid #333; }
-        .terminal-btn { width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
-        .glass-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .neon-btn:hover { color: #030303; box-shadow: 0 0 25px rgba(57, 255, 20, 0.85); transform: translateY(-2px); }
+
+        /* Cybernetic frame with corners */
+        .cyber-corner-box {
+            position: relative;
+            border: 1px solid rgba(57, 255, 20, 0.25);
+            background: rgba(8, 8, 8, 0.9);
+            backdrop-filter: blur(12px);
+        }
+        .cyber-corner-box::before, .cyber-corner-box::after {
+            content: ''; position: absolute; width: 12px; height: 12px; border-color: #39ff14; border-style: solid; pointer-events: none;
+        }
+        .cyber-corner-box::before { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+        .cyber-corner-box::after { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+        .glitch-screen-overlay {
+            animation: redAlert 0.4s infinite;
+        }
+        @keyframes redAlert {
+            0%, 100% { background-color: rgba(255, 0, 60, 0.15); filter: hue-rotate(0deg); }
+            50% { background-color: rgba(255, 0, 60, 0.3); filter: hue-rotate(180deg); }
+        }
     </style>
 </head>
-<body x-data="portfolioApp()" :lang="lang" class="antialiased selection:bg-cyber-neon selection:text-black">
+<body x-data="portfolioApp()" :lang="lang" class="antialiased selection:bg-cyber-neon selection:text-black min-h-screen cyber-grid overflow-x-hidden relative">
 
+    <!-- STREAMING_CHUNK:Rendering Canvas Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Global Threat Level Laser Scanning Line -->
     <div class="global-scanner"></div>
     <div id="particles-js"></div> 
 
-    <!-- Language Toggle Button -->
-    <div class="fixed top-4 right-4 md:right-8 z-[100]">
-        <button @click="toggleLanguage()" class="bg-black/50 border border-cyber-dim text-cyber-dim hover:text-cyber-neon hover:border-cyber-neon px-4 py-2 text-xs font-mono rounded transition flex items-center shadow-glass backdrop-blur">
-            <span class="mr-2 animate-pulse">>_</span> <span x-text="lang === 'fr' ? 'SWITCH TO ENGLISH' : 'PASSER EN FRANÇAIS'"></span>
+    <!-- Dynamic Sudo Root Hack Screen Overlay -->
+    <div x-show="hackedOverlay" x-transition.opacity class="fixed inset-0 z-[99999] glitch-screen-overlay flex flex-col items-center justify-center bg-black/95 pointer-events-none">
+        <div class="text-cyber-glitch text-5xl md:text-7xl font-mono font-black animate-bounce tracking-widest text-center px-4">[ SECURITY BREACH ]</div>
+        <div class="text-white text-sm md:text-xl font-mono mt-4 animate-pulse text-center px-4">OVERRIDING SYSTEM KERNEL... EXECUTING HEURISTIC SHELL PAYLOAD</div>
+        <div class="w-64 md:w-80 h-2 bg-neutral-900 rounded-full overflow-hidden mt-6 relative border border-cyber-glitch">
+            <div class="h-full bg-cyber-glitch w-full origin-left animate-[globalScan_3.5s_linear_infinite]"></div>
+        </div>
+    </div>
+
+    <!-- STREAMING_CHUNK:Adding Floating Top Bar Options -->
+    <div class="fixed top-4 right-4 md:right-8 z-[100] flex items-center space-x-3">
+        <button @click="toggleAudio()" @mouseenter="playHover()" class="bg-black/90 border border-cyber-dim/40 text-cyber-dim hover:text-cyber-neon hover:border-cyber-neon p-2.5 text-xs font-mono rounded flex items-center justify-center shadow-md backdrop-blur transition-all duration-300">
+            <i :class="audioEnabled ? 'fa-solid fa-volume-high text-cyber-neon' : 'fa-solid fa-volume-xmark text-red-500'"></i>
+        </button>
+
+        <button @click="toggleLanguage()" @mouseenter="playHover()" class="bg-black/90 border border-cyber-dim/40 text-cyber-dim hover:text-cyber-neon hover:border-cyber-neon px-4 py-2.5 text-xs font-mono rounded transition flex items-center shadow-md backdrop-blur">
+            <span class="mr-2 animate-pulse text-cyber-neon">>_</span> <span x-text="lang === 'fr' ? 'SWITCH TO ENGLISH' : 'PASSER EN FRANÇAIS'"></span>
         </button>
     </div>
 
-    <!-- Status Sidebar -->
-    <div class="fixed left-4 bottom-4 z-50 flex-col space-y-2 pointer-events-none hidden md:flex">
-        <div class="text-[10px] font-mono text-cyber-neon bg-black/60 px-2 py-1 border border-cyber-neon/30 backdrop-blur rounded flex items-center shadow-neon-thin">
-            <span class="mr-2">CPU_LD:</span> <span class="animate-pulse">██████░░</span> 72%
+    <!-- Active Tactical Sidebar (Desktop only) -->
+    <div class="fixed left-6 bottom-6 z-50 flex-col space-y-3 pointer-events-none hidden lg:flex">
+        <div class="text-[10px] font-mono text-cyber-neon bg-black/90 px-3 py-2 border border-cyber-neon/40 backdrop-blur rounded flex items-center shadow-neon-thin">
+            <span class="mr-2 text-cyber-neon animate-pulse">SYSTEM_STABLE:</span> <span>99.98%</span>
         </div>
-        <div class="text-[10px] font-mono text-cyber-text bg-black/60 px-2 py-1 border border-cyber-dim/30 backdrop-blur rounded flex items-center">
-            <span class="mr-2">MEM_AL:</span> 0x8F4A2C
+        <div class="text-[10px] font-mono text-cyan-400 bg-black/90 px-3 py-2 border border-cyan-400/40 backdrop-blur rounded flex items-center">
+            <span class="mr-2 text-cyan-400">ENCRYPTION:</span> <span>AES_256_GCM</span>
         </div>
-        <div class="text-[10px] font-mono text-cyber-glitch bg-black/60 px-2 py-1 border border-cyber-glitch/30 backdrop-blur rounded flex items-center shadow-glitch">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyber-glitch animate-ping mr-2"></span> DEFCON_3
+        <div @click="hackedOverlay = true; CyberAudio.playHacked()" class="pointer-events-auto cursor-pointer text-[10px] font-mono text-cyber-glitch bg-black/95 px-3 py-2 border border-cyber-glitch/50 backdrop-blur rounded flex items-center shadow-glitch hover:scale-105 transition-transform">
+            <span class="w-2 h-2 rounded-full bg-cyber-glitch animate-ping mr-2"></span> DEFCON_3: SIM_ROOT
         </div>
     </div>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full bg-cyber-bg/90 backdrop-blur-md border-b border-cyber-neon/20 z-50 transition-all duration-300" id="navbar">
+    <!-- STREAMING_CHUNK:Building Navbar Structure -->
+    <nav class="fixed w-full bg-black/85 backdrop-blur-md border-b border-cyber-neon/20 z-50 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-cyber-neon font-bold text-xl font-mono tracking-tighter shadow-neon-thin px-3 py-1 border border-cyber-neon/40 rounded hover:bg-cyber-neon hover:text-black hover:shadow-neon-thick transition">
-                root@<span class="text-white hover:text-black transition">system</span>:~#
+            <a href="#" @mouseenter="playHover()" class="text-cyber-neon font-bold text-lg font-mono tracking-tighter shadow-neon-thin px-4 py-1.5 border border-cyber-neon/40 rounded hover:bg-cyber-neon hover:text-black hover:shadow-neon-thick transition-all duration-300">
+                root@<span class="text-white hover:text-black transition">ait-bella</span>:~#
             </a>
-            <div class="hidden md:flex space-x-6 text-sm text-cyber-dim font-mono" dir="ltr">
-                <a href="#about" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block" x-text="data.nav.whoami"></a>
-                <a href="#skills" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block" x-text="data.nav.skills"></a>
-                <a href="#experience" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block" x-text="data.nav.logs"></a>
-                <a href="#certs" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block" x-text="data.nav.certs"></a>
-                <a href="#projects" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block" x-text="data.nav.projects"></a>
-                <a href="#contact" class="hover:text-cyber-neon transition hover:scale-110 transform inline-block" x-text="data.nav.contact"></a>
+            
+            <div class="hidden md:flex space-x-6 text-xs font-mono tracking-widest" dir="ltr">
+                <a href="#about" @click="playClick()" @mouseenter="playHover()" class="hover:text-cyber-neon text-cyber-dim transition-all hover:translate-y-[-1px] inline-block" x-text="data.nav.whoami"></a>
+                <a href="#skills" @click="playClick()" @mouseenter="playHover()" class="hover:text-cyber-neon text-cyber-dim transition-all hover:translate-y-[-1px] inline-block" x-text="data.nav.skills"></a>
+                <a href="#experience" @click="playClick()" @mouseenter="playHover()" class="hover:text-cyber-neon text-cyber-dim transition-all hover:translate-y-[-1px] inline-block" x-text="data.nav.logs"></a>
+                <a href="#certs" @click="playClick()" @mouseenter="playHover()" class="hover:text-cyber-neon text-cyber-dim transition-all hover:translate-y-[-1px] inline-block" x-text="data.nav.certs"></a>
+                <a href="#projects" @click="playClick()" @mouseenter="playHover()" class="hover:text-cyber-neon text-cyber-dim transition-all hover:translate-y-[-1px] inline-block" x-text="data.nav.projects"></a>
+                <a href="#contact" @click="playClick()" @mouseenter="playHover()" class="hover:text-cyber-neon text-cyber-dim transition-all hover:translate-y-[-1px] inline-block" x-text="data.nav.contact"></a>
             </div>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen; playClick()" class="md:hidden text-cyber-neon focus:outline-none">
+                <i :class="mobileMenuOpen ? 'fa-solid fa-terminal text-2xl' : 'fa-solid fa-bars text-2xl'"></i>
+            </button>
+        </div>
+
+        <div x-show="mobileMenuOpen" x-transition class="md:hidden bg-black/95 border-b border-cyber-neon/20 p-6 absolute w-full left-0 font-mono text-center space-y-4">
+            <a href="#about" @click="mobileMenuOpen = false; playClick()" class="block py-2 text-cyber-dim hover:text-cyber-neon" x-text="data.nav.whoami"></a>
+            <a href="#skills" @click="mobileMenuOpen = false; playClick()" class="block py-2 text-cyber-dim hover:text-cyber-neon" x-text="data.nav.skills"></a>
+            <a href="#experience" @click="mobileMenuOpen = false; playClick()" class="block py-2 text-cyber-dim hover:text-cyber-neon" x-text="data.nav.logs"></a>
+            <a href="#certs" @click="mobileMenuOpen = false; playClick()" class="block py-2 text-cyber-dim hover:text-cyber-neon" x-text="data.nav.certs"></a>
+            <a href="#projects" @click="mobileMenuOpen = false; playClick()" class="block py-2 text-cyber-dim hover:text-cyber-neon" x-text="data.nav.projects"></a>
+            <a href="#contact" @click="mobileMenuOpen = false; playClick()" class="block py-2 text-cyber-dim hover:text-cyber-neon" x-text="data.nav.contact"></a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="about" class="min-h-screen flex items-center justify-center pt-24 px-6 relative">
-        <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <!-- STREAMING_CHUNK:Constructing Hero Section Data -->
+    <section id="about" class="min-h-screen flex items-center justify-center pt-28 pb-16 px-6 relative z-10">
+        <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
-            <div class="flex flex-col space-y-6" data-aos="fade-right">
-                <div class="inline-block border border-cyber-neon/30 px-4 py-1 rounded bg-cyber-dark text-cyber-neon font-mono text-sm w-fit mb-2 shadow-neon-thin">
-                    <span class="animate-pulse">●</span> <span x-text="data.hero.status"></span>
+            <div class="lg:col-span-7 flex flex-col space-y-6" data-aos="fade-right">
+                <div class="inline-block border border-cyber-neon/30 px-4 py-1.5 rounded bg-cyber-dark text-cyber-neon font-mono text-xs w-fit mb-2 shadow-neon-thin">
+                    <span class="animate-pulse text-cyber-neon mr-1">●</span> <span x-text="data.hero.status"></span>
                 </div>
                 
-                <h1 class="glitch-text text-5xl md:text-7xl font-extrabold font-cairo text-white leading-tight cursor-default" :data-text="data.hero.firstName + ' ' + data.hero.lastName">
+                <h1 class="glitch-text text-4xl md:text-6xl lg:text-7xl font-extrabold font-cairo text-white leading-tight cursor-default mb-3" :data-text="data.hero.firstName + ' ' + data.hero.lastName">
                     <span x-text="data.hero.firstName"></span> <span class="text-cyber-neon underline decoration-cyber-glitch decoration-4 underline-offset-8" x-text="data.hero.lastName"></span>
                 </h1>
                 
-                <h2 class="text-2xl md:text-3xl text-cyber-dim font-mono min-h-[1.5em]" dir="ltr">
-                    > <span id="typed-text"></span>
+                <h2 class="text-lg md:text-2xl text-cyber-dim font-mono min-h-[1.5em] mb-2" dir="ltr">
+                    > <span id="typed-text" class="text-cyber-neon font-semibold"></span>
                 </h2>
 
-                <p class="text-cyber-text/80 leading-relaxed font-cairo text-lg max-w-2xl border-l-2 border-cyber-neon/50 pl-4 py-2 bg-gradient-to-r from-cyber-neon/5 to-transparent" x-text="data.hero.bio"></p>
+                <p class="text-cyber-text/80 leading-relaxed font-cairo text-sm md:text-lg max-w-2xl border-l-2 border-cyber-neon/50 pl-4 py-2 bg-gradient-to-r from-cyber-neon/5 to-transparent" x-text="data.hero.bio"></p>
 
-                <div class="flex flex-wrap gap-4 pt-6">
-                    <a href="#contact" class="neon-btn font-mono text-sm px-8 py-3 font-bold rounded flex items-center" x-text="data.hero.btnContact"></a>
-                    <a :href="lang === 'fr' ? links.cv_fr : links.cv_en" target="_blank" class="border border-cyber-dim text-cyber-dim hover:text-white hover:border-white hover:bg-white/5 font-mono text-sm px-8 py-3 rounded transition flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#contact" @click="playClick()" @mouseenter="playHover()" class="neon-btn font-mono text-xs md:text-sm px-6 md:px-8 py-3.5 font-bold rounded flex items-center" x-text="data.hero.btnContact"></a>
+                    
+                    <a :href="lang === 'fr' ? links.cv_fr : links.cv_en" target="_blank" @mouseenter="playHover()" class="border border-cyber-dim text-cyber-dim hover:text-white hover:border-white hover:bg-white/5 font-mono text-xs md:text-sm px-6 md:px-8 py-3.5 rounded transition duration-300 flex items-center">
+                        <svg class="w-4 h-4 md:w-5 md:h-5 mr-2 text-cyber-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
                         <span x-text="data.hero.btnCv"></span>
                     </a>
                 </div>
             </div>
 
-            <div class="flex flex-col items-center justify-center p-4 relative" data-aos="fade-left">
-                <div class="terminal-window w-full max-w-md font-mono text-xs md:text-sm text-cyber-neon hover:shadow-neon-thick transition-shadow duration-500" dir="ltr">
-                    <div class="terminal-header">
-                        <div class="terminal-btn bg-[#ff5f56] hover:scale-125 transition"></div>
-                        <div class="terminal-btn bg-[#ffbd2e] hover:scale-125 transition"></div>
-                        <div class="terminal-btn bg-[#27c93f] hover:scale-125 transition"></div>
-                        <span class="ml-4 text-cyber-dim text-xs">root@kali:~</span>
-                    </div>
-                    <div class="p-4 h-64 overflow-hidden relative">
-                        <div class="space-y-1">
-                            <p class="text-cyber-dim">Welcome to Parrot Security OS 5.3</p>
-                            <p>user@sec-ops:~$ nmap -sS -A target_infrastructure</p>
-                            <p class="text-cyber-dim">Starting Nmap 7.93 at 2026-05-02 10:45 UTC</p>
-                            <p>Nmap scan report for 192.168.1.100</p>
-                            <p class="text-white">22/tcp open  ssh     OpenSSH 8.2p1</p>
-                            <p class="text-white">80/tcp open  http    Apache httpd</p>
-                            <p class="text-cyber-glitch animate-pulse">4444/tcp open  ms-wbt  Metasploit Shell</p>
-                            <p class="mt-4 text-white">>> Payload execution successful.</p>
-                            <p class="mt-2">root@target-sys:~$ <span class="animate-pulse">_</span></p>
+            <!-- STREAMING_CHUNK:Inserting Visual Hub and Console Component -->
+            <div class="lg:col-span-5 flex flex-col space-y-6 w-full" data-aos="fade-left">
+                
+                <div class="cyber-corner-box w-full p-4 md:p-6 rounded-lg border border-cyber-neon/20 shadow-2xl space-y-6">
+                    
+                    <div class="flex flex-col items-center gap-5 border-b border-neutral-900 pb-6">
+                        
+                        <div class="relative w-56 h-56 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border-4 border-cyber-neon shadow-neon-thick flex-shrink-0 bg-neutral-950 flex items-center justify-center group" data-tilt>
+                            
+                            <img x-ref="mainProfileImage" 
+                                 :src="links.profile_image" 
+                                 @error="handleImageError()" 
+                                 alt="Mohamed Ait Bella" 
+                                 class="w-full h-full object-cover relative z-10 transition-transform duration-500 group-hover:scale-110">
+                            
+                            <div x-ref="avatarFallback" class="hidden absolute inset-0 w-full h-full p-3 bg-black flex items-center justify-center">
+                                <svg class="w-full h-full text-cyber-neon group-hover:text-cyber-glitch transition-colors duration-500" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                                    <polygon points="50,5 92,25 92,75 50,95 8,75 8,25" stroke-width="1.5" stroke-dasharray="2 2" />
+                                    <circle cx="50" cy="50" r="38" stroke-width="1" class="animate-[spin_20s_linear_infinite]" />
+                                    <path d="M22,78 C22,65 30,55 35,45 C38,39 32,25 50,15 C68,25 62,39 65,45 C70,55 78,65 78,78" stroke-width="2.5" />
+                                    <polygon points="40,40 60,40 65,58 50,75 35,58" stroke-width="2" fill="rgba(0,0,0,0.85)" />
+                                    <path d="M42,48 L48,48 L50,52 M58,48 L52,48 L50,52 M50,52 L50,68" stroke-width="1.5" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            
+                            <div class="absolute inset-0 bg-cyber-neon/5 group-hover:bg-cyber-glitch/5 transition-all duration-500 pointer-events-none z-20">
+                                <div class="w-full h-[2px] bg-cyber-neon group-hover:bg-cyber-glitch opacity-70 shadow-lg absolute left-0 top-0 animate-[globalScan_3s_linear_infinite]"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow text-center font-mono space-y-2 text-xs w-full">
+                            <div class="text-cyber-neon font-bold uppercase tracking-wider text-base md:text-lg">OPERATOR: AIT BELLA M.</div>
+                            <div class="text-neutral-400 text-sm">ROLE: CYBERSECURITY STUDENT</div>
+                            <div class="text-neutral-400 text-sm">LOC: CASABLANCA, MA</div>
+                            <div class="flex items-center justify-center space-x-2 pt-2">
+                                <span class="w-3 h-3 rounded-full bg-cyber-neon animate-pulse inline-block"></span>
+                                <span class="text-xs text-cyber-neon font-semibold uppercase tracking-widest">Active Search: PFE Internship</span>
+                            </div>
                         </div>
                     </div>
+
+                    <div class="font-mono text-[11px] text-cyber-neon overflow-hidden rounded bg-black/95">
+                        <div class="bg-neutral-950 px-3 py-2 flex items-center justify-between border-b border-neutral-900">
+                            <div class="flex space-x-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
+                            </div>
+                            <span class="text-cyber-dim text-[9px] uppercase font-semibold">interactive-console.sh</span>
+                            <i class="fa-solid fa-circle-nodes text-[10px] text-cyber-neon animate-pulse"></i>
+                        </div>
+                        
+                        <div x-ref="terminalBody" class="p-3 h-48 overflow-y-auto space-y-1.5 scrollbar-none max-w-full break-all whitespace-pre-wrap">
+                            <template x-for="(log, i) in terminalHistory" :key="i">
+                                <div>
+                                    <span x-show="log.type === 'user'" class="text-neutral-500 mr-1">guest@sec-ops:~$</span>
+                                    <span :class="{
+                                        'text-white': log.type === 'normal',
+                                        'text-cyber-neon font-semibold': log.type === 'success',
+                                        'text-cyber-dim': log.type === 'system',
+                                        'text-cyan-400': log.type === 'cyan',
+                                        'text-cyber-glitch animate-pulse font-bold': log.type === 'danger',
+                                        'text-neutral-300': log.type === 'user'
+                                    }" x-text="log.text"></span>
+                                </div>
+                            </template>
+                        </div>
+
+                        <form @submit.prevent="executeCommand()" class="flex border-t border-neutral-900 bg-black/95">
+                            <span class="pl-3 pr-1 py-2.5 text-neutral-500 flex items-center select-none text-[10px]">guest@sec-ops:~$</span>
+                            <input x-model="terminalInput" type="text" placeholder="Type 'help'..." class="flex-grow bg-transparent text-white focus:outline-none py-2.5 text-[10px] font-mono selection:bg-cyber-neon selection:text-black">
+                            <button type="submit" class="px-3 text-cyber-neon hover:bg-cyber-neon hover:text-black transition-colors duration-300">
+                                <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                            </button>
+                        </form>
+                    </div>
+
                 </div>
-                
-                <div class="profile-frame w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full absolute -bottom-16 -right-8 md:-right-16 border-4 border-cyber-bg z-20 flex items-center justify-center bg-cyber-dark group cursor-pointer">
-                    <img src="profile link.png" alt="Mohamed Ait Bella" class="w-full h-full object-cover rounded-full z-0 relative group-hover:scale-110 group-hover:contrast-125 transition-all duration-500">
-                    <div class="absolute inset-0 bg-cyber-neon/20 pointer-events-none mix-blend-overlay rounded-full group-hover:bg-transparent transition-all duration-500"></div>
-                </div>
+
             </div>
 
         </div>
     </section>
 
-    <!-- Stats -->
-    <section class="py-12 bg-cyber-panel/80 border-y border-cyber-neon/20 relative z-10 backdrop-blur-sm">
-        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <!-- STREAMING_CHUNK:Laying out Statistics Counter -->
+    <section class="py-12 bg-black/90 border-y border-cyber-neon/20 relative z-10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <template x-for="(stat, index) in data.stats" :key="index">
-                <div data-aos="zoom-in">
-                    <div class="text-4xl md:text-5xl font-mono font-bold mb-2" :class="stat.color" x-text="stat.value"></div>
-                    <div class="text-cyber-dim font-cairo text-sm" x-text="stat.label"></div>
+                <div data-aos="zoom-in" class="border border-neutral-900/60 p-4 rounded bg-neutral-950/30 hover:border-cyber-neon/30 transition-all duration-300">
+                    <div class="text-3xl md:text-5xl font-mono font-black mb-2 select-none tracking-tight" :class="stat.color" x-text="stat.value"></div>
+                    <div class="text-cyber-dim font-cairo text-xs uppercase tracking-widest font-semibold" x-text="stat.label"></div>
                 </div>
             </template>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 px-6 relative">
+    <section id="skills" class="py-24 px-6 relative z-10">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold font-cairo mb-12 text-white flex items-center" data-aos="fade-up">
-                <span class="text-cyber-neon font-mono text-3xl mr-3">{"</span> <span x-text="data.skillsTitle"></span> <span class="text-cyber-neon font-mono text-3xl ml-3">"}</span>
+            <h2 class="text-3xl md:text-4xl font-bold font-cairo mb-12 text-white flex items-center" data-aos="fade-up">
+                <span class="text-cyber-neon font-mono text-2xl mr-3">{"</span> <span x-text="data.skillsTitle"></span> <span class="text-cyber-neon font-mono text-2xl ml-3">"}</span>
             </h2>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 font-mono">
                 <template x-for="(skill, index) in data.skills" :key="index">
-                    <div class="glass-card bg-cyber-dark border p-6 rounded-lg transition hover:-translate-y-2 duration-300 group" :class="skill.border + ' ' + skill.hover" data-tilt data-aos="fade-up">
-                        <div class="border-b pb-4 mb-4 flex justify-between items-center" :class="skill.border.replace('border-', 'border-') + '/30'">
-                            <h3 class="text-xl font-bold group-hover:animate-pulse" :class="skill.color" x-text="skill.category"></h3>
+                    <div class="cyber-corner-box p-6 md:p-8 rounded-lg transition-all hover:scale-[1.02] hover:-translate-y-1.5 duration-300 group flex flex-col h-full" :class="skill.border + ' ' + skill.hover" data-tilt data-aos="fade-up">
+                        <div class="border-b border-neutral-800 pb-4 mb-5 flex justify-between items-center">
+                            <h3 class="text-lg md:text-xl font-bold group-hover:text-white transition-colors uppercase tracking-wider" :class="skill.color" x-text="skill.category"></h3>
+                            <i class="fa-solid fa-shield-halved text-base opacity-40 group-hover:opacity-100 group-hover:text-cyber-neon transition-all duration-500"></i>
                         </div>
-                        <ul class="space-y-3 text-sm text-cyber-text">
+                        <ul class="space-y-4 text-xs md:text-sm text-cyber-text flex-grow">
                             <template x-for="item in skill.items">
-                                <li class="flex items-center hover:text-white transition">
-                                    <span class="mr-2" :class="skill.color">>></span> <span x-text="item"></span>
+                                <li class="flex items-center hover:text-white transition-colors duration-200">
+                                    <span class="mr-2 text-xs" :class="skill.color">>></span> 
+                                    <span class="font-mono tracking-wide" x-text="item"></span>
                                 </li>
                             </template>
                         </ul>
@@ -391,62 +709,74 @@
         </div>
     </section>
 
-    <!-- Experience / Logs -->
-    <section id="experience" class="py-24 px-6 bg-cyber-panel/20 border-y border-cyber-neon/10">
+    <!-- STREAMING_CHUNK:Structuring Experience Timeline -->
+    <section id="experience" class="py-24 px-6 bg-black/45 border-y border-cyber-neon/10 relative z-10">
         <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold font-cairo mb-12 text-white" data-aos="fade-right">
-                <span class="text-cyber-neon font-mono text-2xl" x-text="data.expTitle.split(' ')[0]"></span> 
-                <span x-text="data.expTitle.substring(data.expTitle.indexOf(' ') + 1)"></span>
+            <h2 class="text-3xl md:text-4xl font-bold font-cairo mb-16 text-white" data-aos="fade-right">
+                <span class="text-cyber-neon font-mono text-xl mr-2">#</span> 
+                <span x-text="data.expTitle"></span>
             </h2>
             
-            <div class="border-l-2 border-cyber-neon/30 pl-8 space-y-12 relative" dir="ltr">
+            <div class="border-l border-neutral-850 pl-6 md:pl-8 space-y-12 relative" dir="ltr">
                 <template x-for="(job, index) in data.experience" :key="index">
-                    <div class="relative" data-aos="fade-up">
-                        <div class="absolute -left-[41px] top-1 w-4 h-4 bg-cyber-bg border-2 rounded-full" :class="job.color"></div>
-                        <div class="font-mono text-xs text-cyber-dim mb-1" x-text="job.period"></div>
-                        <h3 class="text-xl font-bold font-cairo" :class="job.color.split(' ')[0].replace('bg-', 'text-')" x-text="job.title"></h3>
-                        <p class="text-cyber-text font-bold font-mono text-sm mt-1" x-text="job.company"></p>
-                        <p class="text-cyber-text/80 mt-2 font-cairo text-sm leading-relaxed" x-text="job.desc"></p>
-                    </div>
-                </template>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certs Section -->
-    <section id="certs" class="py-24 px-6">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold font-cairo mb-12 text-white glitch-text" :data-text="data.certsTitle.substring(2)" data-aos="fade-up">
-                <span class="text-cyber-neon font-mono text-2xl">~/</span> <span x-text="data.certsTitle.substring(2)"></span>
-            </h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <template x-for="(cert, index) in data.certs" :key="index">
-                    <div class="bg-cyber-panel border border-cyber-dim/20 p-6 rounded-xl flex flex-col items-center justify-center text-center hover:border-cyber-neon transition shadow-lg group hover:-translate-y-1" data-aos="zoom-in">
-                        <div class="w-16 h-16 rounded-full bg-cyber-dark flex items-center justify-center mb-4 border border-cyber-neon/50 group-hover:shadow-neon-thick group-hover:rotate-12 transition">
-                            <span class="font-bold text-white font-mono" x-text="cert.name"></span>
+                    <div class="relative group" data-aos="fade-up">
+                        <div class="absolute -left-[31px] md:-left-[41px] top-1.5 w-4 h-4 bg-black border-2 rounded-full flex items-center justify-center transition-all group-hover:scale-125" :class="job.color">
+                            <span class="w-1.5 h-1.5 bg-black rounded-full animate-ping"></span>
                         </div>
-                        <h3 class="text-sm font-bold text-cyber-neon mb-1 font-mono" x-text="cert.org"></h3>
-                        <p class="text-xs text-cyber-dim font-cairo" x-text="cert.desc"></p>
+                        <div class="font-mono text-[9px] md:text-[10px] text-cyber-dim tracking-wider mb-2 font-semibold" x-text="job.period"></div>
+                        <h3 class="text-xl md:text-2xl font-bold font-cairo tracking-tight" :class="job.color.split(' ')[0].replace('bg-', 'text-')" x-text="job.title"></h3>
+                        <p class="text-white font-semibold font-mono text-xs md:text-sm mt-1 uppercase" x-text="job.company"></p>
+                        <p class="text-cyber-text/80 mt-3 font-cairo text-xs md:text-sm leading-relaxed border-l-2 border-neutral-900 pl-4 py-1" x-text="job.desc"></p>
                     </div>
                 </template>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-24 px-6 bg-cyber-panel/20 border-y border-cyber-neon/10">
+    <section id="certs" class="py-24 px-6 relative z-10">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold font-cairo mb-12 text-white" data-aos="fade-up">
-                <span class="text-cyber-neon font-mono text-2xl">./</span> <span x-text="data.projTitle.substring(2)"></span>
+            <h2 class="text-3xl md:text-4xl font-bold font-cairo mb-12 text-white flex flex-wrap items-center gap-x-3" data-aos="fade-up">
+                <span class="text-cyber-neon font-mono text-2xl">~/</span> 
+                <span class="glitch-text" :data-text="data.certsTitle.substring(2)" x-text="data.certsTitle.substring(2)"></span>
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <template x-for="(cert, index) in data.certs" :key="index">
+                    <div class="cyber-corner-box p-4 md:p-6 rounded flex flex-col items-center justify-center text-center hover:border-cyber-neon transition-all duration-300 shadow-lg group hover:-translate-y-1" data-aos="zoom-in">
+                        <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-neutral-950 flex items-center justify-center mb-4 border border-cyber-neon/40 group-hover:border-cyber-neon group-hover:shadow-neon-thick group-hover:rotate-12 transition-all duration-500">
+                            <i class="fa-solid fa-graduation-cap text-sm md:text-lg text-cyber-neon"></i>
+                        </div>
+                        <h3 class="text-xs md:text-sm font-bold text-white mb-1 font-mono tracking-wider" x-text="cert.name"></h3>
+                        <h4 class="text-[10px] md:text-xs text-cyber-neon mb-2 font-mono" x-text="cert.org"></h4>
+                        <p class="text-[9px] md:text-[11px] text-cyber-dim font-cairo" x-text="cert.desc"></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- STREAMING_CHUNK:Configuring Projects and Contact Integration -->
+    <section id="projects" class="py-24 px-6 bg-black/45 border-y border-cyber-neon/10 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold font-cairo mb-12 text-white" data-aos="fade-up">
+                <span class="text-cyber-neon font-mono text-xl">./</span> <span x-text="data.projTitle.substring(2)"></span>
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <template x-for="(proj, index) in data.projects" :key="index">
-                    <div class="glass-card bg-cyber-dark border border-cyber-dim/30 p-6 rounded-xl group relative flex flex-col h-full transition-all duration-300" :class="proj.borderHover" data-aos="fade-up">
-                        <div class="absolute top-0 right-0 font-mono text-xs px-2 py-1 rounded-bl-lg font-bold group-hover:scale-110 origin-top-right transition" :class="proj.tagColor" x-text="proj.tag"></div>
-                        <h3 class="text-2xl font-bold font-cairo text-white mb-3 mt-4 transition" :class="proj.textHover" x-text="proj.title"></h3>
-                        <p class="text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed" x-text="proj.desc"></p>
+                    <div class="cyber-corner-box p-6 rounded-lg group relative flex flex-col h-full transition-all duration-300" :class="proj.borderHover" data-aos="fade-up">
+                        <div class="absolute top-0 right-0 font-mono text-[9px] tracking-wider px-3 py-1 rounded-bl font-bold group-hover:scale-105 origin-top-right transition-transform uppercase" :class="proj.tagColor" x-text="proj.tag"></div>
+                        
+                        <div class="text-cyber-neon/50 group-hover:text-cyber-neon transition-colors duration-300 text-2xl mb-4 mt-2">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+
+                        <h3 class="text-xl md:text-2xl font-bold font-cairo text-white mb-3 transition-colors" :class="proj.textHover" x-text="proj.title"></h3>
+                        <p class="text-xs md:text-sm font-cairo text-cyber-text/80 mb-6 flex-grow leading-relaxed" x-text="proj.desc"></p>
+                        
                         <div class="mt-auto flex justify-start">
-                            <a :href="links.github" target="_blank" class="font-mono text-xs border px-4 py-2 rounded transition" :class="proj.borderHover.replace('hover:', '') + ' hover:text-black ' + proj.textHover.replace('group-hover:', 'hover:bg-').replace('text-', '')" x-text="proj.linkText"></a>
+                            <a :href="links.github" target="_blank" class="font-mono text-[10px] md:text-xs border border-neutral-800 hover:border-cyber-neon px-4 py-2 rounded transition-colors duration-300 flex items-center space-x-2">
+                                <i class="fa-brands fa-github text-cyber-neon"></i>
+                                <span x-text="proj.linkText"></span>
+                            </a>
                         </div>
                     </div>
                 </template>
@@ -454,27 +784,51 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 px-6 relative">
-        <div class="max-w-4xl mx-auto text-center relative z-10" data-aos="zoom-in">
-            <h2 class="text-4xl font-bold font-cairo mb-6 text-white glitch-text" :data-text="data.contact.title">
-                <span class="text-cyber-neon font-mono text-2xl">root@contact:~#</span> <span x-text="data.contact.title"></span>
+    <!-- Secure Contact Portal with FormSubmit.co functionality -->
+    <section id="contact" class="py-24 px-6 relative z-10">
+        <div class="max-w-4xl mx-auto text-center relative" data-aos="zoom-in">
+            <h2 class="text-2xl md:text-4xl font-bold font-cairo mb-6 text-white flex flex-wrap justify-center items-center gap-x-3">
+                <span class="text-cyber-neon font-mono text-xl md:text-2xl">root@contact:~#</span> 
+                <span class="glitch-text" :data-text="data.contact.title" x-text="data.contact.title"></span>
             </h2>
-            <p class="text-cyber-dim font-cairo mb-10 text-lg" x-text="data.contact.desc"></p>
+            <p class="text-cyber-dim font-cairo mb-10 text-sm md:text-base" x-text="data.contact.desc"></p>
+
+            <!-- NOVELTY: Displaying Direct Contact Information elegantly -->
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8 mb-12 font-mono text-sm">
+                <a href="mailto:mohamedaitbella2006@gmail.com" class="flex items-center text-cyber-neon hover:text-black hover:bg-cyber-neon transition-all border border-cyber-neon/30 px-6 py-3 rounded-md bg-black/50 backdrop-blur shadow-neon-thin">
+                    <i class="fa-solid fa-envelope mr-3 text-lg"></i> mohamedaitbella2006@gmail.com
+                </a>
+                <a href="tel:+212676952050" class="flex items-center text-cyan-400 hover:text-black hover:bg-cyan-400 transition-all border border-cyan-400/30 px-6 py-3 rounded-md bg-black/50 backdrop-blur shadow-[0_0_8px_rgba(59,130,246,0.35)]">
+                    <i class="fa-solid fa-phone mr-3 text-lg"></i> +212 6 76 95 20 50
+                </a>
+            </div>
             
-            <form class="space-y-6 glass-card bg-cyber-dark/80 p-8 border border-cyber-neon/20 rounded-xl shadow-2xl relative overflow-hidden" dir="ltr">
-                <div class="absolute top-0 left-0 w-full h-1 bg-cyber-neon/50 animate-[scanline_3s_linear_infinite] shadow-[0_0_10px_#00ff41]"></div>
+            <!-- 
+                FORM SUBMIT CONFIGURATION:
+                The action point is targeted to formsubmit.co. No backend needed on Github pages!
+            -->
+            <form action="https://formsubmit.co/mohamedaitbella2006@gmail.com" method="POST" @submit="CyberAudio.playSuccess()" class="space-y-6 cyber-corner-box p-6 md:p-8 border border-cyber-neon/20 rounded shadow-2xl relative overflow-hidden bg-black/95 text-left" dir="ltr">
+                
+                <!-- FormSubmit Hidden Settings -->
+                <input type="hidden" name="_subject" value="✨ Nouveau message du Portfolio CyberSécurité !">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="true">
+
+                <div class="absolute top-0 left-0 w-full h-[3px] bg-cyber-neon animate-[globalScan_4s_linear_infinite] shadow-lg"></div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <input type="text" :placeholder="data.contact.phName" class="w-full bg-black border border-cyber-dim/30 p-4 text-white focus:outline-none focus:border-cyber-neon transition rounded font-cairo font-bold hover:border-cyber-dim/70">
-                    <input type="email" :placeholder="data.contact.phEmail" class="w-full bg-black border border-cyber-dim/30 p-4 text-white focus:outline-none focus:border-cyber-neon transition rounded font-cairo font-bold hover:border-cyber-dim/70">
+                    <input type="text" name="name" required :placeholder="data.contact.phName" class="w-full bg-neutral-950 border border-neutral-900 p-4 text-white focus:outline-none focus:border-cyber-neon focus:ring-1 focus:ring-cyber-neon transition rounded font-cairo text-sm hover:border-neutral-850">
+                    <input type="email" name="email" required :placeholder="data.contact.phEmail" class="w-full bg-neutral-950 border border-neutral-900 p-4 text-white focus:outline-none focus:border-cyber-neon focus:ring-1 focus:ring-cyber-neon transition rounded font-cairo text-sm hover:border-neutral-850">
                 </div>
-                <input type="text" :placeholder="data.contact.phSubject" class="w-full bg-black border border-cyber-dim/30 p-4 text-white focus:outline-none focus:border-cyber-neon transition rounded font-cairo font-bold hover:border-cyber-dim/70">
-                <textarea rows="5" :placeholder="data.contact.phMsg" class="w-full bg-black border border-cyber-dim/30 p-4 text-cyber-neon focus:outline-none focus:border-cyber-neon transition rounded font-mono resize-none hover:border-cyber-dim/70"></textarea>
                 
-                <button type="button" @click="window.location.href = links.email" class="neon-btn font-mono text-lg px-10 py-4 font-bold rounded w-full group overflow-hidden relative">
+                <input type="text" name="Subject_Details" required :placeholder="data.contact.phSubject" class="w-full bg-neutral-950 border border-neutral-900 p-4 text-white focus:outline-none focus:border-cyber-neon focus:ring-1 focus:ring-cyber-neon transition rounded font-cairo text-sm hover:border-neutral-850">
+                
+                <textarea rows="5" name="message" required :placeholder="data.contact.phMsg" class="w-full bg-neutral-950 border border-neutral-900 p-4 text-cyber-neon focus:outline-none focus:border-cyber-neon focus:ring-1 focus:ring-cyber-neon transition rounded font-mono text-sm resize-none hover:border-neutral-850"></textarea>
+                
+                <button type="submit" class="neon-btn font-mono text-xs md:text-sm px-10 py-4 font-bold rounded w-full group overflow-hidden relative">
                     <span class="absolute inset-0 w-full h-full bg-cyber-neon/10 transform -translate-x-full group-hover:translate-x-full transition-transform duration-500"></span>
-                    <span class="relative z-10 flex justify-center items-center">
+                    <span class="relative z-10 flex justify-center items-center space-x-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
                         <span x-text="data.contact.btnSend"></span>
                     </span>
                 </button>
@@ -482,64 +836,106 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="text-center py-10 px-6 border-t border-cyber-neon/20 bg-black relative">
-        <div class="flex justify-center space-x-6 mb-6">
-            <a :href="links.github" target="_blank" class="text-cyber-dim hover:text-white transition font-mono text-sm flex items-center hover:scale-110 transform">
-                <span class="mr-2 text-white">git</span>GitHub
+    <!-- STREAMING_CHUNK:Finalizing Footer and Scripts -->
+    <footer class="text-center py-12 px-6 border-t border-neutral-900 bg-neutral-950/80 relative z-10 backdrop-blur-md">
+        <div class="flex justify-center space-x-8 mb-8">
+            <a :href="links.github" target="_blank" @mouseenter="playHover()" class="text-cyber-dim hover:text-white transition-colors font-mono text-xs flex items-center hover:scale-105 transform">
+                <i class="fa-brands fa-github text-white mr-2 text-sm"></i> GitHub
             </a>
-            <a :href="links.linkedin" target="_blank" class="text-cyber-dim hover:text-blue-500 transition font-mono text-sm flex items-center hover:scale-110 transform">
-                <span class="mr-2 text-blue-500">in</span>LinkedIn
-            </a>
-            <a :href="links.hackthebox" target="_blank" class="text-cyber-dim hover:text-cyber-neon transition font-mono text-sm flex items-center hover:scale-110 transform">
-                <span class="mr-2 text-cyber-neon">htb</span>HackTheBox
+            <a :href="links.linkedin" target="_blank" @mouseenter="playHover()" class="text-cyber-dim hover:text-cyan-400 transition-colors font-mono text-xs flex items-center hover:scale-105 transform">
+                <i class="fa-brands fa-linkedin text-cyan-400 mr-2 text-sm"></i> LinkedIn
             </a>
         </div>
-        <p class="text-cyber-dim font-mono text-xs">
-            <span class="text-cyber-neon">© 2026</span> <span x-text="data.footer"></span> <span class="text-white uppercase" x-text="data.hero.firstName + '_' + data.hero.lastName"></span>. <span x-text="data.rights"></span>
+        <p class="text-cyber-dim font-mono text-[10px] md:text-xs select-none">
+            <span class="text-cyber-neon font-semibold">© 2026</span> <span x-text="data.footer"></span> <span class="text-white font-bold uppercase" x-text="data.hero.firstName + '_' + data.hero.lastName"></span>. <span x-text="data.rights"></span>
         </p>
     </footer>
 
-    <!-- Scripts Integration -->
+    <!-- Integration Libraries Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
 
-    <!-- Alpine Data Logic & External Lib Initializations -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            // Initialize Particles.js once completely independently
             particlesJS("particles-js", {
                 "particles": {
-                    "number": { "value": 50, "density": { "enable": true, "value_area": 800 } },
-                    "color": { "value": "#00ff41" },
+                    "number": { "value": 55, "density": { "enable": true, "value_area": 850 } },
+                    "color": { "value": "#39ff14" },
                     "shape": { "type": "circle" },
-                    "opacity": { "value": 0.2, "random": false },
-                    "size": { "value": 2, "random": true },
-                    "line_linked": { "enable": true, "distance": 150, "color": "#00ff41", "opacity": 0.1, "width": 1 },
-                    "move": { "enable": true, "speed": 1, "direction": "none" }
+                    "opacity": { "value": 0.12, "random": false },
+                    "size": { "value": 1.5, "random": true },
+                    "line_linked": { "enable": true, "distance": 140, "color": "#39ff14", "opacity": 0.08, "width": 1 },
+                    "move": { "enable": true, "speed": 0.6, "direction": "none" }
                 },
                 "interactivity": {
                     "detect_on": "canvas",
                     "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } },
-                    "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } } }
+                    "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 0.35 } } }
                 },
                 "retina_detect": true
             });
         });
 
-        // Navbar blur effect
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        let animationFrameId = null;
+
+        function resizeMatrixCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+=-{}[]|;:<>?,./".split("");
+        let columns, drops;
+
+        function initMatrixRain() {
+            canvas.style.display = 'block';
+            resizeMatrixCanvas();
+            const fontSize = 14;
+            columns = canvas.width / fontSize;
+            drops = Array(Math.floor(columns)).fill(1);
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(3, 3, 3, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#39ff14';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = characters[Math.floor(Math.random() * characters.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+                animationFrameId = requestAnimationFrame(drawMatrix);
+            }
+            if(animationFrameId) cancelAnimationFrame(animationFrameId);
+            drawMatrix();
+        }
+
+        window.addEventListener('resize', () => {
+            if (document.getElementById('matrix-canvas').style.display === 'block') {
+                resizeMatrixCanvas();
+            }
+        });
+
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) {
+            if (window.scrollY > 40) {
                 nav.classList.add('shadow-neon-thin');
-                nav.classList.replace('bg-cyber-bg/90', 'bg-black/95');
+                nav.classList.replace('bg-black/85', 'bg-black/95');
             } else {
                 nav.classList.remove('shadow-neon-thin');
-                nav.classList.replace('bg-black/95', 'bg-cyber-bg/90');
+                nav.classList.replace('bg-black/95', 'bg-black/85');
             }
         });
     </script>
 </body>
 </html>
+```eof
